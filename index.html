@@ -943,15 +943,36 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
 
     // neckline + style extras (drawn on top)
     let neck = "", back = "", extras = "";
-    if (st.s === "crew" || hood) {
+    if (st.s === "crew") {
       neck = `<path d="M152 58 Q200 98 248 58 Q200 74 152 58Z" fill="${inside}"/><path d="M150 57 Q200 100 250 57" fill="none" stroke="url(#${id}r)" stroke-width="13" stroke-linecap="round"/>`;
     } else if (st.s === "vneck" || card) {
       neck = `<path d="M154 58 L200 ${card ? 150 : 124} L246 58 Q200 70 154 58Z" fill="${inside}"/><path d="M151 56 L200 ${card ? 152 : 128} L249 56" fill="none" stroke="url(#${id}r)" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>`;
     } else if (st.s === "turtle") {
-      neck = `<path d="M160 64 L162 26 Q200 16 238 26 L240 64 Q200 78 160 64Z" fill="url(#${id}r)"/><path d="M162 26 Q200 36 238 26" fill="none" stroke="${Adk}" stroke-width="3"/><path d="M160 46 Q200 58 240 46" fill="none" stroke="${Adk}" stroke-width="2" opacity=".6"/>`;
+      // a folded-over collar: lower tube flaring into the shoulders, the inside visible at the top, a fold band in front
+      const tube = "M157 44 C157 55 151 61 143 66 Q200 93 257 66 C249 61 243 55 243 44 Q200 57 157 44Z";
+      neck = `<path d="${tube}" fill="url(#${id}r)"/><path d="${tube}" fill="#000" opacity=".14"/>` +
+        `<ellipse cx="200" cy="21" rx="45" ry="10" fill="${Adk}"/>` +
+        `<ellipse cx="200" cy="23" rx="36" ry="6.5" fill="${shade(A, -0.5)}"/>` +
+        `<path d="M155 21 Q200 36 245 21 L248 45 Q200 61 152 45Z" fill="url(#${id}r)"/>` +
+        `<path d="M155 21 Q200 36 245 21" fill="none" stroke="${shade(A, 0.3)}" stroke-width="2" opacity=".6"/>` +
+        `<path d="M152 45 Q200 61 248 45" fill="none" stroke="${Adk}" stroke-width="2.5" opacity=".9"/>` +
+        `<path d="M155 23 L152 45M245 23 L248 45" stroke="${Adk}" stroke-width="2" opacity=".5"/>`;
     }
     if (hood) {
-      back = `<path d="M146 64 Q138 8 200 4 Q262 8 254 64 Q200 40 146 64Z" fill="${Mdk}"/><path d="M160 60 Q160 22 200 20 Q240 22 240 60 Q200 48 160 60Z" fill="${inside}"/>`;
+      // the hood rests behind the shoulders; its lined opening comes down to a V at the front
+      const rim = "M150 64 C150 40 172 27 200 27 C228 27 250 40 250 64 L200 120 Z";
+      back = `<path d="M122 84 C118 34 156 6 200 6 C244 6 282 34 278 84 Q200 66 122 84Z" fill="${Mdk}"/>` +
+        `<path d="M200 7 C200 30 200 40 200 50" stroke="${shade(M, -0.35)}" stroke-width="2" opacity=".5"/>`;
+      neck = `<path d="${rim}" fill="${shade(A, -0.08)}"/>` +
+        `<path d="M154 62 C154 41 175 31 200 31 C225 31 246 41 246 62 C232 50 168 50 154 62Z" fill="${shade(A, -0.45)}" opacity=".55"/>` +
+        `<path d="M160 70 C175 58 225 58 240 70 L200 114Z" fill="#000" opacity=".06"/>` +
+        `<path d="M200 120 L150 64" stroke="${M}" stroke-width="11" stroke-linecap="round"/>` +
+        `<path d="M150 64 C150 40 172 27 200 27 C228 27 250 40 250 64" fill="none" stroke="${M}" stroke-width="9" stroke-linecap="round"/>` +
+        `<path d="M200 120 L250 64" stroke="${M}" stroke-width="11" stroke-linecap="round"/>` +
+        `<path d="M200 120 L250 64" stroke="#000" stroke-width="11" stroke-linecap="round" opacity=".08"/>` +
+        `<path d="M188 104 C185 118 188 132 185 148M212 104 C215 118 212 132 215 148" fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round"/>` +
+        `<rect x="182.5" y="146" width="5" height="9" rx="1.5" fill="${Adk}"/><rect x="212.5" y="146" width="5" height="9" rx="1.5" fill="${Adk}"/>` +
+        `<circle cx="188" cy="103" r="2.6" fill="${Adk}"/><circle cx="212" cy="103" r="2.6" fill="${Adk}"/>`;
       extras = `<path d="M140 280 L160 250 L240 250 L260 280 L260 326 L140 326 Z" fill="${Mdk}" opacity=".55"/><path d="M140 280 L160 250 L240 250 L260 280" fill="none" stroke="${shade(M, -0.3)}" stroke-width="2" stroke-dasharray="4 3"/>`;
     }
     if (card) {
@@ -963,9 +984,9 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     const t = (st.t || "").trim();
     const bits = chestBits(st);
     const fi = st.p === "fairisle";
-    let cs = card ? 3.2 : hood ? 4.6 : 5.5;
+    let cs = card ? 3.2 : hood ? 4.2 : 5.5;
     const gx = card ? 247 : 200, w = 16 * cs;
-    const top = fi ? 176 : card ? 140 : hood ? 126 : 116;
+    const top = fi ? 176 : card ? 140 : hood ? 160 : 116;
     let gy = 0, ty = 0, tmax = 64;
     if (card) { gy = top; ty = bits ? top + w + 16 : (fi ? 206 : 190); tmax = 22; }
     else if (hood) { gy = top; ty = bits ? 290 : (fi ? 212 : 200); tmax = bits ? 24 : 48; }
