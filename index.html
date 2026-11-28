@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#7B4C86">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;700&family=Pacifico&family=DM+Serif+Display&family=Graduate&family=Silkscreen:wght@700&display=swap">
 <style>
 /* Layout: a two-column workbench — the sweater on a felt stage at left, the knitting pattern (controls) at right; stacks on phones. */
 :root {
@@ -134,6 +134,12 @@ header.top { display: flex; align-items: center; justify-content: space-between;
   background-image: radial-gradient(rgba(255,255,255,.18) 1px, transparent 1.4px), radial-gradient(rgba(0,0,0,.12) 1px, transparent 1.4px);
   background-size: 5px 5px, 7px 7px;
 }
+.sw.any { background: conic-gradient(from 90deg, #E7B5B3, #D3A12F, #7C8A4A, #8DB4D6, #8B6AA3, #E7B5B3); cursor: pointer; display: block; }
+.sw.any.set { background: radial-gradient(circle, var(--c) 54%, transparent 56%), conic-gradient(from 90deg, #E7B5B3, #D3A12F, #7C8A4A, #8DB4D6, #8B6AA3, #E7B5B3); }
+.sw.any input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.sw.any:focus-within { outline: 3px solid var(--heather); outline-offset: 2px; }
+.chip.tiny { padding: 3px 10px; font-size: .78rem; letter-spacing: 0; text-transform: none; }
+.font-chip { font-size: 1.05rem; }
 .sw[aria-pressed="true"]::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2.5px solid var(--ink); }
 
 .field { display: grid; gap: 6px; margin-bottom: 12px; }
@@ -284,6 +290,10 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .grid16 span:nth-child(16n + 8) { box-shadow: 1px 0 0 var(--ink-soft); }
 .grid16 span:nth-child(n + 113):nth-child(-n + 128) { box-shadow: 0 1px 0 var(--ink-soft); }
 .grid16 span.on { background: var(--stitch, var(--ink)); }
+.grid8 { grid-template-columns: repeat(8, 1fr); max-width: 240px; }
+.grid8 span { box-shadow: none !important; }
+.grid8 span:nth-child(8n + 4) { box-shadow: 1px 0 0 var(--ink-soft) !important; }
+.grid8 span:nth-child(n + 25):nth-child(-n + 32) { box-shadow: 0 1px 0 var(--ink-soft) !important; }
 .editor-tools { display: grid; gap: 10px; align-content: start; }
 .editor-tools p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
 .editor-tools .chips { gap: 6px; }
@@ -516,8 +526,20 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
 
         <div class="step">
           <h2><span class="row">Row 3</span> All-over pattern</h2>
-          <p class="hint">Knitted in your accent colour.</p>
+          <p class="hint">Pick a pattern or draw your own. It's knitted in your accent colour unless you choose another.</p>
           <div class="chips" id="patterns"></div>
+          <div class="editor" id="patEditor" hidden>
+            <div class="grid16 grid8" id="grid8" aria-label="Pattern chart, 8 by 8 stitches. It repeats across the whole sweater."></div>
+            <div class="editor-tools">
+              <p>Draw one tile, 8 stitches square. It repeats across the whole sweater, sleeves too. Start on a filled stitch to unpick it.</p>
+              <div class="chips">
+                <button type="button" class="chip" id="clearPat">Clear</button>
+                <button type="button" class="chip" id="invertPat">Invert</button>
+                <button type="button" class="chip" id="flipPat">Mirror</button>
+              </div>
+            </div>
+          </div>
+          <div class="swatch-group" id="patColour" style="margin-top:16px"><div class="lbl">Pattern colour <b id="patName"></b> <button type="button" class="chip tiny" id="patSame">Same as accent</button></div><div class="swatches" id="patSw"></div></div>
         </div>
 
         <div class="step">
@@ -543,6 +565,8 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
           <h2><span class="row">Row 5</span> Lettering</h2>
           <p class="hint">Initials, a name or a short word, knitted in the design colour. Leave it blank for none.</p>
           <div class="field mono-field"><label for="mono">Chest text <span id="monoCount">0/10</span></label><input id="mono" maxlength="10" placeholder="e.g. XOXO" autocomplete="off"></div>
+          <div class="sublbl">Lettering style</div>
+          <div class="chips" id="fonts"></div>
         </div>
 
         <div class="step">
@@ -695,7 +719,15 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     ["bloom", "Heather Bloom", "#8B6AA3"]
   ];
   const STYLES = [["crew", "Crew neck"], ["vneck", "V-neck"], ["turtle", "Turtleneck"], ["hoodie", "Hoodie"], ["cardigan", "Cardigan"]];
-  const PATTERNS = [["plain", "Plain"], ["stripes", "Stripes"], ["breton", "Breton"], ["fairisle", "Fair Isle"], ["hearts", "Hearts"], ["snow", "Snowflakes"], ["argyle", "Argyle"], ["block", "Colour block"]];
+  const FONTS = [
+    ["chunky", "Chunky", "Bricolage Grotesque, Avenir Next, system-ui, sans-serif", 800, 1],
+    ["hand", "Handwritten", "Caveat, Bradley Hand, cursive", 700, 1.25],
+    ["script", "Script", "Pacifico, Brush Script MT, cursive", 400, .82],
+    ["serif", "Classic serif", "DM Serif Display, Georgia, serif", 400, 1],
+    ["varsity", "Varsity", "Graduate, Rockwell, Georgia, serif", 400, .85],
+    ["pixel", "Pixel", "Silkscreen, Courier New, monospace", 700, .72]
+  ];
+  const PATTERNS = [["plain", "Plain"], ["stripes", "Stripes"], ["breton", "Breton"], ["fairisle", "Fair Isle"], ["hearts", "Hearts"], ["snow", "Snowflakes"], ["argyle", "Argyle"], ["block", "Colour block"], ["custom", "Draw your own"]];
 
   // Front designs, drawn as 16×16 knitting charts (# = a stitch in the design colour)
   const MOTIFS = [
@@ -728,6 +760,8 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
   const hexBits = hex => { const out = []; for (let i = 0; i < 16; i++) { const v = parseInt(hex.substr(i * 4, 4), 16); for (let c = 15; c >= 0; c--) out.push((v >> c) & 1); } return out; };
   const bitsHex = bits => { let s = ""; for (let i = 0; i < 16; i++) { let v = 0; for (let c = 0; c < 16; c++) v = (v << 1) | bits[i * 16 + c]; s += v.toString(16).padStart(4, "0"); } return s; };
   const EMPTY = "0".repeat(64);
+  const hexBitsN = (hex, n) => { const w = n / 4, out = []; for (let r = 0; r < n; r++) { const v = parseInt(hex.substr(r * w, w), 16) || 0; for (let c = n - 1; c >= 0; c--) out.push((v >> c) & 1); } return out; };
+  const bitsHexN = (bits, n) => { const w = n / 4; let out = ""; for (let r = 0; r < n; r++) { let v = 0; for (let c = 0; c < n; c++) v = (v << 1) | bits[r * n + c]; out += v.toString(16).padStart(w, "0"); } return out; };
   function chestBits(st) {
     if (st.g === "custom") return st.px && st.px !== EMPTY ? hexBits(st.px) : null;
     const m = MOTIFS.find(x => x[0] === st.g);
@@ -823,10 +857,30 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     rec.style.backgroundImage = st ? printURL(st.wp, ink) : "none";
   }
 
-  const yarn = id => YARNS.find(y => y[0] === id) || YARNS[0];
+  const HEX = /^#[0-9a-f]{6}$/i;
+  // a friendly name for any colour someone picks
+  function colourName(hex) {
+    const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+    if (l < 0.13) return "black";
+    if (l > 0.93) return "white";
+    const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+    let tone = "";
+    if (s < 0.14) tone = "grey";
+    else {
+      let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h = (h * 60 + 360) % 360;
+      tone = h < 14 ? "red" : h < 40 ? "orange" : h < 66 ? "yellow" : h < 160 ? "green" : h < 195 ? "teal" : h < 255 ? "blue" : h < 290 ? "purple" : h < 340 ? "pink" : "red";
+    }
+    return (l < 0.32 ? "dark " : l > 0.75 ? "light " : "") + tone;
+  }
+  const yarn = id => HEX.test(id || "") ? [id, "Custom " + colourName(id), id] : (YARNS.find(y => y[0] === id) || YARNS[0]);
+  const pickYarn = (v, fallback) => HEX.test(v || "") ? v.toLowerCase() : pick(YARNS, v, fallback);
+  const patColour = st => (st.pc ? yarn(st.pc)[2] : yarn(st.a)[2]);
+  const PP_START = "0018244224180000"; // a little diamond
   const pick = (list, id, fallback) => (list.some(x => (x[0] ?? x) === id) ? id : fallback);
 
-  const DEFAULT = { s: "crew", m: "bloom", a: "snow", d: "snow", p: "fairisle", g: "heart", px: "", bg: "heather", bc: "", wp: "none", t: "", to: "", fr: "", n: "" };
+  const DEFAULT = { s: "crew", m: "bloom", a: "snow", d: "snow", p: "fairisle", g: "heart", px: "", bg: "heather", bc: "", wp: "none", pc: "", pp: "", ft: "chunky", t: "", to: "", fr: "", n: "" };
   let state = { ...DEFAULT };
 
   /* ---------- sweater drawing ---------- */
@@ -839,8 +893,17 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     return "#" + [f(r), f(g), f(b)].map(v => v.toString(16).padStart(2, "0")).join("");
   }
 
-  function patternDefs(id, p, A) {
+  function patternDefs(id, p, A, st) {
     switch (p) {
+      case "custom": {
+        const bits = hexBitsN(st.pp || PP_START, 8);
+        if (!bits.some(Boolean)) return "";
+        const c = 6; let d = "";
+        bits.forEach((b, i) => { if (b) d += `M${(i % 8) * c} ${Math.floor(i / 8) * c}h${c + .2}v${c + .2}h${-(c + .2)}z`; });
+        return `<pattern id="${id}p" width="${8 * c}" height="${8 * c}" patternUnits="userSpaceOnUse" x="4" y="100"><path d="${d}" fill="${A}"/>` +
+          `<path d="${d}" fill="url(#${id}pv)" opacity=".7"/></pattern>` +
+          `<pattern id="${id}pv" width="${c}" height="${c}" patternUnits="userSpaceOnUse"><path d="M${c * .18} ${c * .2} L${c * .5} ${c * .82} L${c * .82} ${c * .2}" fill="none" stroke="${shade(A, -0.28)}" stroke-width="${c * .16}" stroke-linecap="round"/></pattern>`;
+      }
       case "stripes": return `<pattern id="${id}p" width="40" height="44" patternUnits="userSpaceOnUse" y="96"><rect width="40" height="15" fill="${A}"/></pattern>`;
       case "breton": return `<pattern id="${id}p" width="40" height="18" patternUnits="userSpaceOnUse" y="100"><rect width="40" height="6" fill="${A}"/></pattern>`;
       case "hearts": return `<pattern id="${id}p" width="46" height="46" patternUnits="userSpaceOnUse" x="8" y="10"><path d="M23 30 C 13 22, 13 14, 18.5 13 C 21 12.6, 23 14.5, 23 16.5 C 23 14.5, 25 12.6, 27.5 13 C 33 14, 33 22, 23 30 Z" fill="${A}"/></pattern>`;
@@ -867,7 +930,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
 
   function sweaterSVG(st) {
     const id = "sw" + (++uid);
-    const M = yarn(st.m)[2], A = yarn(st.a)[2], D = yarn(st.d)[2];
+    const M = yarn(st.m)[2], A = yarn(st.a)[2], D = yarn(st.d)[2], P = patColour(st);
     const Mdk = shade(M, -0.18), Adk = shade(A, -0.2), inside = shade(M, -0.45);
     const hood = st.s === "hoodie", card = st.s === "cardigan";
 
@@ -920,23 +983,24 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     }
     if (t) {
       const len = [...t].length;
-      const size = Math.min(tmax, len <= 2 ? 64 : len <= 4 ? 46 : len <= 7 ? 32 : 26);
-      const font = `font-family="Bricolage Grotesque, Avenir Next, system-ui, sans-serif" font-weight="800" font-size="${size}" letter-spacing="1"`;
+      const f = FONTS.find(x => x[0] === st.ft) || FONTS[0];
+      const size = (Math.min(tmax, len <= 2 ? 64 : len <= 4 ? 46 : len <= 7 ? 32 : 26) * f[4]).toFixed(1);
+      const font = `font-family="${f[2]}" font-weight="${f[3]}" font-size="${size}" letter-spacing="1"`;
       chest += `<text x="${gx}" y="${ty}" text-anchor="middle" dominant-baseline="middle" ${font} fill="${D}" stroke="${shade(D, -0.3)}" stroke-width=".8" paint-order="stroke">${esc(t)}</text>
         <text x="${gx}" y="${ty}" text-anchor="middle" dominant-baseline="middle" ${font} fill="url(#${id}k)" opacity=".18">${esc(t)}</text>`;
     }
     const mono = chest;
 
-    const pat = patternLayer(id, st.p, A, M);
+    const pat = patternLayer(id, st.p, P, M);
     return `<svg class="sweater" viewBox="0 0 400 400" role="img" aria-label="${esc(describe(st))}" xmlns="http://www.w3.org/2000/svg">
-      <defs>${rib}${knit}${patternDefs(id, st.p, A)}
+      <defs>${rib}${knit}${patternDefs(id, st.p, P, st)}
         <clipPath id="${id}b"><path d="${body}"/></clipPath>
         <clipPath id="${id}s"><path d="${sleeveL}"/><path d="${sleeveR}"/></clipPath>
       </defs>
       ${back}
       <g>
         <path d="${sleeveL}" fill="${Mdk}"/><path d="${sleeveR}" fill="${Mdk}"/>
-        <g clip-path="url(#${id}s)" opacity=".9">${st.p === "block" || st.p === "fairisle" ? "" : pat}${st.p === "fairisle" ? `<rect x="0" y="240" width="400" height="14" fill="${A}"/>` : ""}${st.p === "block" ? `<rect x="0" y="210" width="400" height="200" fill="${shade(A, -0.1)}"/>` : ""}<rect width="400" height="400" fill="url(#${id}k)" opacity=".1"/></g>
+        <g clip-path="url(#${id}s)" opacity=".9">${st.p === "block" || st.p === "fairisle" ? "" : pat}${st.p === "fairisle" ? `<rect x="0" y="240" width="400" height="14" fill="${P}"/>` : ""}${st.p === "block" ? `<rect x="0" y="210" width="400" height="200" fill="${shade(P, -0.1)}"/>` : ""}<rect width="400" height="400" fill="url(#${id}k)" opacity=".1"/></g>
         <path d="M38 296 L86 302 L83 330 L34 324 Z" fill="url(#${id}r)"/><path d="M362 296 L314 302 L317 330 L366 324 Z" fill="url(#${id}r)"/>
       </g>
       <path d="${body}" fill="${M}"/>
@@ -950,10 +1014,10 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
 
   function describe(st) {
     const style = STYLES.find(s => s[0] === st.s)[1];
-    const pat = PATTERNS.find(p => p[0] === st.p)[1];
+    const pat = st.p === "custom" ? "hand-drawn pattern" : PATTERNS.find(p => p[0] === st.p)[1];
     const motif = st.g === "custom" ? (chestBits(st) ? "a hand-drawn design" : "") : (MOTIFS.find(m => m[0] === st.g) || [, ""])[1].toLowerCase();
     const extras = [motif && (st.g === "custom" ? motif : `a ${motif}`), st.t.trim() && `"${st.t.trim()}"`].filter(Boolean).join(" and ");
-    return `${yarn(st.m)[1]} ${style.toLowerCase()} with ${yarn(st.a)[1].toLowerCase()} ${pat === "Plain" ? "trim" : pat.toLowerCase()}${extras ? `, ${extras} on the front` : ""}`;
+    return `${yarn(st.m)[1]} ${style.toLowerCase()} with ${pat === "Plain" ? yarn(st.a)[1].toLowerCase() + " trim" : yarn(st.pc || st.a)[1].toLowerCase() + " " + pat.toLowerCase()}${extras ? `, ${extras} on the front` : ""}`;
   }
   function designName(st) {
     if (st.g === "custom") return chestBits(st) ? "Hand-drawn chart" : "None";
@@ -965,7 +1029,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     const rows = [
       ["Style", STYLES.find(s => s[0] === st.s)[1]],
       ["Yarn", `${yarn(st.m)[1]} / ${yarn(st.a)[1]}`],
-      ["Front", designName(st) + (st.t.trim() ? ` + "${st.t.trim()}"` : "")],
+      ["Front", designName(st) + (st.t.trim() ? ` + "${st.t.trim()}" in ${(FONTS.find(f => f[0] === st.ft) || FONTS[0])[1].toLowerCase()}` : "")],
       ["Knit for", st.to.trim() || "Someone far away"],
       ["Care", "Hand wash cold · dry flat"]
     ];
@@ -976,6 +1040,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
   function encode(st) {
     const o = { ...st };
     if (o.g !== "custom") delete o.px; // keep links short
+    if (o.p !== "custom") delete o.pp;
     const json = JSON.stringify(o);
     const bytes = new TextEncoder().encode(json);
     let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
@@ -993,7 +1058,10 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     if (!o || typeof o !== "object") return null;
     const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
     return {
-      s: pick(STYLES, o.s, DEFAULT.s), m: pick(YARNS, o.m, DEFAULT.m), a: pick(YARNS, o.a, DEFAULT.a), d: pick(YARNS, o.d, DEFAULT.d),
+      s: pick(STYLES, o.s, DEFAULT.s), m: pickYarn(o.m, DEFAULT.m), a: pickYarn(o.a, DEFAULT.a), d: pickYarn(o.d, DEFAULT.d),
+      pc: o.pc ? pickYarn(o.pc, "") : "",
+      pp: typeof o.pp === "string" && /^[0-9a-f]{16}$/.test(o.pp) ? o.pp : "",
+      ft: pick(FONTS, o.ft, "chunky"),
       p: pick(PATTERNS, o.p, DEFAULT.p),
       bc: typeof o.bc === "string" && /^#[0-9a-f]{6}$/i.test(o.bc) ? o.bc.toLowerCase() : "",
       bg: o.bg === "custom" && /^#[0-9a-f]{6}$/i.test(o.bc || "") ? "custom" : pick(BACKDROPS, o.bg, "heather"),
@@ -1025,6 +1093,18 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
       b.addEventListener("click", () => { state[key] = id; render(); });
       el.appendChild(b);
     });
+    const any = document.createElement("label");
+    any.className = "sw any"; any.dataset.any = key; any.title = "Any colour";
+    any.innerHTML = `<input type="color" value="#8b6aa3" aria-label="Pick any colour">`;
+    any.querySelector("input").addEventListener("input", e => { state[key] = e.target.value.toLowerCase(); render(); });
+    el.appendChild(any);
+  }
+  function syncAny(el, val) {
+    const any = el.querySelector(".sw.any"); if (!any) return;
+    const custom = HEX.test(val || "");
+    any.classList.toggle("set", custom);
+    any.setAttribute("aria-pressed", String(custom));
+    if (custom) { any.style.setProperty("--c", val); any.querySelector("input").value = val; }
   }
 
   chips($("#styles"), STYLES, "s");
@@ -1032,6 +1112,13 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
   swatches($("#mainSw"), "m");
   swatches($("#accentSw"), "a");
   swatches($("#detailSw"), "d");
+  swatches($("#patSw"), "pc");
+  $("#patSame").addEventListener("click", () => { state.pc = ""; render(); });
+  chips($("#fonts"), FONTS, "ft");
+  document.querySelectorAll("#fonts [data-id]").forEach(b => {
+    const f = FONTS.find(x => x[0] === b.dataset.id);
+    b.classList.add("font-chip"); b.style.fontFamily = f[2]; b.style.fontWeight = f[3];
+  });
 
   /* front design picker */
   const miniSVG = bits => {
@@ -1112,42 +1199,55 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     }
   }
 
-  /* knitting chart editor */
-  const gridEl = $("#grid16");
-  for (let i = 0; i < 256; i++) gridEl.appendChild(document.createElement("span"));
-  const cells = [...gridEl.children];
-  let painting = null;
-  function cellAt(e) {
-    const r = gridEl.getBoundingClientRect();
-    const c = Math.floor((e.clientX - r.left) / r.width * 16), row = Math.floor((e.clientY - r.top) / r.height * 16);
-    return c >= 0 && c < 16 && row >= 0 && row < 16 ? row * 16 + c : -1;
+  /* knitting chart editors: front design (16×16) and all-over pattern (8×8) */
+  function makeChart(el, n, key, emptyHex) {
+    for (let i = 0; i < n * n; i++) el.appendChild(document.createElement("span"));
+    const cells = [...el.children];
+    let painting = null;
+    const get = () => hexBitsN(state[key] || emptyHex, n);
+    const put = bits => { state[key] = bitsHexN(bits, n); render(); };
+    const cellAt = e => {
+      const r = el.getBoundingClientRect();
+      const c = Math.floor((e.clientX - r.left) / r.width * n), row = Math.floor((e.clientY - r.top) / r.height * n);
+      return c >= 0 && c < n && row >= 0 && row < n ? row * n + c : -1;
+    };
+    const paint = e => {
+      const i = cellAt(e); if (i < 0) return;
+      const bits = get();
+      if (painting === null) painting = bits[i] ? 0 : 1;
+      if (bits[i] === painting) return;
+      bits[i] = painting; put(bits);
+    };
+    el.addEventListener("pointerdown", e => { e.preventDefault(); painting = null; el.setPointerCapture(e.pointerId); paint(e); });
+    el.addEventListener("pointermove", e => { if (el.hasPointerCapture(e.pointerId)) paint(e); });
+    el.addEventListener("pointerup", () => { painting = null; });
+    return {
+      clear: () => put(get().map(() => 0)),
+      invert: () => put(get().map(b => 1 - b)),
+      mirror: () => { const b = get(), out = []; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) out.push(b[r * n + n - 1 - c]); put(out); },
+      show(stitch, fabric) {
+        el.style.setProperty("--stitch", stitch); el.style.setProperty("--fabric", fabric);
+        const b = get(); cells.forEach((c, i) => c.classList.toggle("on", !!b[i]));
+      }
+    };
   }
-  function paint(e) {
-    const i = cellAt(e); if (i < 0) return;
-    const bits = hexBits(state.px || EMPTY);
-    if (painting === null) painting = bits[i] ? 0 : 1;
-    if (bits[i] === painting) return;
-    bits[i] = painting; state.px = bitsHex(bits); render();
-  }
-  gridEl.addEventListener("pointerdown", e => { e.preventDefault(); painting = null; gridEl.setPointerCapture(e.pointerId); paint(e); });
-  gridEl.addEventListener("pointermove", e => { if (gridEl.hasPointerCapture(e.pointerId)) paint(e); });
-  gridEl.addEventListener("pointerup", () => { painting = null; });
-  $("#clearGrid").addEventListener("click", () => { state.px = EMPTY; render(); });
-  $("#invertGrid").addEventListener("click", () => { state.px = bitsHex(hexBits(state.px || EMPTY).map(b => 1 - b)); render(); });
-  $("#flipGrid").addEventListener("click", () => {
-    const b = hexBits(state.px || EMPTY), out = [];
-    for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) out.push(b[r * 16 + 15 - c]);
-    state.px = bitsHex(out); render();
-  });
+  const frontChart = makeChart($("#grid16"), 16, "px", EMPTY);
+  $("#clearGrid").addEventListener("click", frontChart.clear);
+  $("#invertGrid").addEventListener("click", frontChart.invert);
+  $("#flipGrid").addEventListener("click", frontChart.mirror);
+  const patChart = makeChart($("#grid8"), 8, "pp", PP_START);
+  $("#clearPat").addEventListener("click", patChart.clear);
+  $("#invertPat").addEventListener("click", patChart.invert);
+  $("#flipPat").addEventListener("click", patChart.mirror);
   function syncEditor() {
     const custom = state.g === "custom";
     $("#editor").hidden = !custom;
     $("#customise").hidden = custom || state.g === "none";
-    if (!custom) return;
-    gridEl.style.setProperty("--stitch", yarn(state.d)[2]);
-    gridEl.style.setProperty("--fabric", yarn(state.m)[2]);
-    const bits = hexBits(state.px || EMPTY);
-    cells.forEach((c, i) => c.classList.toggle("on", !!bits[i]));
+    if (custom) frontChart.show(yarn(state.d)[2], yarn(state.m)[2]);
+    const drawPat = state.p === "custom";
+    if (drawPat && !state.pp) state.pp = PP_START;
+    $("#patEditor").hidden = !drawPat;
+    if (drawPat) patChart.show(patColour(state), yarn(state.m)[2]);
   }
 
   const bindText = (sel, key, counter, max) => {
@@ -1165,7 +1265,11 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
 
   function syncPressed() {
     const set = (sel, val) => document.querySelectorAll(sel + " [data-id]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === val)));
-    set("#styles", state.s); set("#patterns", state.p); set("#motifs", state.g); set("#backdrops", state.bg); set("#prints", state.wp);
+    set("#styles", state.s); set("#patterns", state.p); set("#motifs", state.g); set("#fonts", state.ft); set("#patSw", state.pc);
+    syncAny($("#mainSw"), state.m); syncAny($("#accentSw"), state.a); syncAny($("#detailSw"), state.d); syncAny($("#patSw"), state.pc);
+    $("#patSame").setAttribute("aria-pressed", String(!state.pc));
+    $("#patName").textContent = state.pc ? yarn(state.pc)[1] : "";
+    $("#patColour").hidden = state.p === "plain"; set("#backdrops", state.bg); set("#prints", state.wp);
     syncWrapping();
     syncEditor();
     set("#mainSw", state.m); set("#accentSw", state.a); set("#detailSw", state.d);
@@ -1243,7 +1347,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     const r = a => a[Math.floor(Math.random() * a.length)];
     const m = r(YARNS)[0];
     let a = r(YARNS)[0]; while (a === m) a = r(YARNS)[0];
-    Object.assign(state, { s: r(STYLES)[0], m, a, d: a, p: r(PATTERNS)[0], g: r(MOTIFS)[0] });
+    Object.assign(state, { s: r(STYLES)[0], m, a, d: a, p: r(PATTERNS)[0], g: r(MOTIFS)[0], ft: r(FONTS)[0], pc: "" });
     render();
   });
 
