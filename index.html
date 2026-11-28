@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heather Day</title>
+<meta name="description" content="Someone sent you a Heather Day sweater. Open the link to unwrap it and read their note.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heather Day">
+<meta property="og:title" content="You've been sent a Heather Day sweater">
+<meta property="og:description" content="Someone far away made you a sweater for Heather Day. Open it to unwrap it and read their note.">
+<!-- Link preview picture. Replace YOUR-USERNAME with your GitHub username (see the publishing guide). -->
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/heather-day/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A purple Fair Isle sweater with a heart on the front and a tag that says 'for you'.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7A5A92">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Layout: a two-column workbench — the sweater on a felt stage at left, the knitting pattern (controls) at right; stacks on phones. */
+:root {
+  --ground: #E9E6EC;      /* heather-grey with a violet bias */
+  --panel: #F6F4F7;
+  --stage: #DCD7E0;
+  --ink: #26222D;
+  --ink-soft: #5F5868;
+  --line: #CFC8D6;
+  --heather: #7A5A92;     /* heather flower */
+  --heather-ink: #FFFFFF;
+  --tag: #FFFDF8;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+  --radius: 14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #1C1A21; --panel: #25222B; --stage: #2E2A35; --ink: #EEEAF2; --ink-soft: #ABA3B5;
+    --line: #3D3846; --heather: #B492CC; --heather-ink: #1C1A21; --tag: #F4F0E8; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #1C1A21; --panel: #25222B; --stage: #2E2A35; --ink: #EEEAF2; --ink-soft: #ABA3B5;
+  --line: #3D3846; --heather: #B492CC; --heather-ink: #1C1A21; --tag: #F4F0E8; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 16px/1.5 var(--body);
+  min-height: 100vh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* heathered fleck over the whole page */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--heather); outline-offset: 2px; }
+
+/* header */
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px 8px; }
+.wordmark { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.wordmark svg { width: 28px; height: 28px; }
+.top small { color: var(--ink-soft); font-size: .9rem; }
+
+/* intro */
+.intro { padding-block: 18px 26px; max-width: 46rem; }
+.intro h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.1rem, 5.5vw, 3.6rem); line-height: 1; letter-spacing: -.035em; margin: 0 0 12px; text-wrap: balance; }
+.intro h1 em { font-style: normal; color: var(--heather); }
+.intro p { margin: 0; color: var(--ink-soft); font-size: 1.08rem; max-width: 36rem; }
+
+/* workbench */
+.bench { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 60px; }
+.stage-col { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: grid; gap: 14px; }
+.stage { background: var(--stage); border-radius: 22px; padding: 18px; display: grid; place-items: center; aspect-ratio: 1 / 0.92; max-width: 100%; position: relative; overflow: hidden; }
+.stage svg.sweater { width: 100%; height: 100%; max-height: 520px; filter: drop-shadow(0 18px 22px rgba(30, 20, 40, .22)); }
+.stage .hanger-note { position: absolute; left: 18px; bottom: 14px; font-size: .8rem; color: var(--ink-soft); letter-spacing: .06em; text-transform: uppercase; }
+
+/* care label */
+.label {
+  background: var(--tag); color: #2A2530; border-radius: 6px; padding: 12px 16px; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px;
+  font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 1px 0 rgba(0,0,0,.08);
+  border: 1px dashed #C9BFD2; font-variant-numeric: tabular-nums;
+}
+.label dt { color: #7B7384; }
+.label dd { margin: 0; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+
+/* controls */
+.pattern-card { background: var(--panel); border-radius: 22px; padding: 8px 22px 22px; border: 1px solid var(--line); }
+.step { padding-block: 18px; border-bottom: 1px solid var(--line); }
+.step:last-of-type { border-bottom: 0; }
+.step h2 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin: 0 0 4px; display: flex; align-items: baseline; gap: 10px; }
+.step h2 .row { font-family: var(--body); font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--heather); }
+.step p.hint { margin: 0 0 12px; color: var(--ink-soft); font-size: .92rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1.5px solid var(--line); background: transparent; border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: .92rem; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 8px; transition: border-color .15s, background .15s;
+}
+.chip:hover { border-color: var(--ink-soft); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.chip svg { width: 22px; height: 22px; }
+
+.swatch-group { display: grid; gap: 6px; margin-bottom: 14px; }
+.swatch-group:last-child { margin-bottom: 0; }
+.swatch-group .lbl { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); display: flex; gap: 8px; }
+.swatch-group .lbl b { color: var(--ink); font-weight: 600; letter-spacing: .02em; text-transform: none; font-size: .9rem; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw {
+  width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; position: relative;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.15);
+  background-image: radial-gradient(rgba(255,255,255,.18) 1px, transparent 1.4px), radial-gradient(rgba(0,0,0,.12) 1px, transparent 1.4px);
+  background-size: 5px 5px, 7px 7px;
+}
+.sw[aria-pressed="true"]::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2.5px solid var(--ink); }
+
+.field { display: grid; gap: 6px; margin-bottom: 12px; }
+.field:last-child { margin-bottom: 0; }
+.field label { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); display: flex; justify-content: space-between; }
+.field label span { letter-spacing: 0; text-transform: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+.field input, .field textarea, .field select {
+  width: 100%; border: 1.5px solid var(--line); background: var(--ground); border-radius: 10px; padding: 10px 12px; min-width: 0;
+}
+.field textarea { min-height: 130px; resize: vertical; font-family: var(--hand); font-size: 1.4rem; line-height: 1.25; }
+.field input:focus, .field textarea:focus { border-color: var(--heather); outline: none; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 18px; }
+.btn {
+  border: 0; border-radius: 999px; padding: 13px 22px; font-weight: 600; cursor: pointer; font-size: 1rem;
+  background: var(--heather); color: var(--heather-ink); display: inline-flex; gap: 8px; align-items: center;
+  transition: transform .15s; text-decoration: none;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.err { color: #B3261E; font-size: .9rem; margin: 0; }
+:root[data-theme="dark"] .err { color: #FFB4AB; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .err { color: #FFB4AB; } }
+
+/* knitting chart editor */
+.editor { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px; margin-top: 14px; align-items: start; }
+.grid16 {
+  display: grid; grid-template-columns: repeat(16, 1fr); gap: 1px; width: 100%; aspect-ratio: 1; max-width: 100%;
+  background: var(--line); border: 2px solid var(--ink-soft); border-radius: 6px; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none;
+}
+.grid16 span { background: var(--fabric, var(--ground)); }
+.grid16 span:nth-child(16n + 8) { box-shadow: 1px 0 0 var(--ink-soft); }
+.grid16 span:nth-child(n + 113):nth-child(-n + 128) { box-shadow: 0 1px 0 var(--ink-soft); }
+.grid16 span.on { background: var(--stitch, var(--ink)); }
+.editor-tools { display: grid; gap: 10px; align-content: start; }
+.editor-tools p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+.editor-tools .chips { gap: 6px; }
+.motif-chip svg { width: 20px; height: 20px; }
+.linkish { background: none; border: 0; padding: 0; color: var(--heather); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; margin-top: 12px; font-size: .92rem; }
+@media (max-width: 520px) { .editor { grid-template-columns: minmax(0, 1fr); } }
+
+/* wrapping (recipient backdrop) picker */
+.backdrops { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.bd {
+  border: 0; border-radius: 12px; padding: 16px 8px 10px; cursor: pointer; display: grid; justify-items: center; gap: 8px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); font-size: .8rem; font-weight: 600; min-width: 0;
+}
+.bd .mini { width: 36px; height: 28px; border-radius: 4px; position: relative; background: var(--b-acc); box-shadow: 0 4px 8px rgba(0, 0, 0, .2); }
+.bd .mini::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 6px; transform: translateX(-50%); background: #FFFDF8; opacity: .9; }
+.bd[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--panel), 0 0 0 5.5px var(--ink); }
+.bd.any { position: relative; background: conic-gradient(from 90deg, #E7B5B3, #D3A12F, #7C8A4A, #8DB4D6, #8B6AA3, #E7B5B3); color: #26222D; }
+.bd.any > span:last-of-type { background: rgba(255, 255, 255, .85); border-radius: 999px; padding: 1px 8px; }
+.bd.any.set > span:last-of-type { background: transparent; padding: 1px 0; }
+.bd.any input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.bd.any:focus-within { outline: 3px solid var(--heather); outline-offset: 2px; }
+.sublbl { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 18px 0 8px; }
+.prints { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 10px; }
+.pr { border: 0; padding: 0 0 8px; background: transparent; cursor: pointer; display: grid; gap: 6px; font-size: .8rem; font-weight: 600; color: var(--ink); min-width: 0; }
+.pr .paper { height: 52px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); background-size: auto; }
+.pr[aria-pressed="true"] .paper { box-shadow: 0 0 0 3px var(--panel), 0 0 0 5.5px var(--ink); }
+#recipient { background-color: var(--ground); color: var(--ink); min-height: 100vh; transition: background-color .4s; }
+
+/* share sheet */
+.sheet-back { position: fixed; inset: 0; background: rgba(20, 14, 26, .55); z-index: 20; display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.sheet { background: var(--panel); border-radius: 22px; padding: 26px; width: min(520px, 100%); display: grid; gap: 14px; }
+.sheet h3 { font-family: var(--display); font-size: 1.6rem; margin: 0; letter-spacing: -.02em; line-height: 1.1; }
+.sheet p { margin: 0; color: var(--ink-soft); }
+.linkbox { display: flex; gap: 8px; }
+.linkbox input { flex: 1; min-width: 0; border: 1.5px solid var(--line); background: var(--ground); border-radius: 10px; padding: 10px 12px; font-size: .85rem; }
+.sheet .cta-row { padding-top: 4px; }
+
+/* ===== recipient view ===== */
+.gift { min-height: 100vh; display: grid; place-items: center; padding-block: 30px 60px; }
+.gift-inner { width: min(980px, 100%); display: grid; gap: 26px; justify-items: center; text-align: center; }
+.gift h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.gift h1 em { font-style: normal; color: var(--headline, var(--heather)); }
+.gift .sub { color: var(--ink-soft); margin: -10px 0 0; }
+
+.box { position: relative; width: min(360px, 86vw); aspect-ratio: 1 / .78; margin-top: 20px; cursor: pointer; border: 0; background: none; padding: 0; }
+.box .base { position: absolute; inset: 26% 4% 0; border-radius: 8px; background: var(--heather);
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 3px, transparent 3px 9px); box-shadow: 0 24px 40px rgba(30,20,40,.3); }
+.box .lid { position: absolute; left: 0; right: 0; top: 14%; height: 20%; border-radius: 8px; background: var(--heather); filter: brightness(1.08);
+  box-shadow: 0 6px 12px rgba(30,20,40,.25); transition: transform .9s cubic-bezier(.2,.9,.3,1.2), opacity .6s; transform-origin: 50% 100%; }
+.box .ribbon-v { position: absolute; top: 14%; bottom: 0; left: 50%; width: 30px; transform: translateX(-50%); background: var(--tag); opacity: .95; }
+.box .bow { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 60px; transition: transform .9s, opacity .5s; }
+.box .tagline { position: absolute; right: 6%; bottom: 14%; background: var(--tag); color: #2A2530; font-family: var(--hand); font-size: 1.5rem; padding: 4px 14px 4px 22px;
+  border-radius: 4px; transform: rotate(-6deg); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); }
+.box:hover .lid { transform: translateY(-6px) rotate(-2deg); }
+.gift.opened .box .lid { transform: translateY(-140%) rotate(-18deg); opacity: 0; }
+.gift.opened .box .bow { transform: translate(-50%, -160%) rotate(20deg); opacity: 0; }
+.gift.opened .box { display: none; }
+.tap { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+
+.reveal { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; align-items: center; width: 100%; text-align: left; }
+.reveal .stage { animation: rise .9s cubic-bezier(.2,.9,.3,1.1) both; }
+.letter {
+  background: var(--tag); color: #2A2530; border-radius: 4px; padding: 28px 28px 24px; position: relative;
+  box-shadow: 0 18px 30px rgba(30,20,40,.18); transform: rotate(1.2deg);
+  background-image: repeating-linear-gradient(transparent 0 33px, rgba(122, 90, 146, .18) 33px 34px);
+  background-position: 0 18px;
+  animation: rise 1s .25s cubic-bezier(.2,.9,.3,1.1) both;
+}
+.letter .to, .letter .from { font-family: var(--hand); font-size: 1.7rem; line-height: 34px; font-weight: 700; }
+.letter .msg { font-family: var(--hand); font-size: 1.6rem; line-height: 34px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 8px; }
+.letter .from { text-align: right; }
+.letter .pin { position: absolute; top: -12px; left: 50%; width: 22px; height: 22px; border-radius: 50%; background: var(--heather); transform: translateX(-50%); box-shadow: 0 2px 4px rgba(0,0,0,.25); }
+.reveal-side { display: grid; gap: 18px; min-width: 0; }
+@keyframes rise { from { opacity: 0; transform: translateY(30px) scale(.97); } to { opacity: 1; } }
+
+.preview-banner { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink); color: var(--ground); text-align: center; font-size: .9rem; padding: 10px 16px; display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.preview-banner button { background: var(--ground); color: var(--ink); border: 0; border-radius: 999px; padding: 5px 14px; font-weight: 600; cursor: pointer; }
+
+footer { position: relative; z-index: 1; text-align: center; color: var(--ink-soft); font-size: .85rem; padding-block: 0 30px; }
+
+@media (max-width: 860px) {
+  .bench { grid-template-columns: minmax(0, 1fr); }
+  .stage-col { position: static; }
+  .stage { aspect-ratio: 1 / .85; }
+  .reveal { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) { .two { grid-template-columns: 1fr; } .pattern-card { padding: 4px 16px 18px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div id="maker">
+  <div class="wrap">
+    <header class="top">
+      <a class="wordmark" href="./" aria-label="Heather Day home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c3 4 3 8 0 12-3-4-3-8 0-12z" fill="var(--heather)"/><path d="M16 15c4-2 8-1 11 2-4 2-8 1-11-2zM16 15c-4-2-8-1-11 2 4 2 8 1 11-2z" fill="var(--heather)" opacity=".7"/><path d="M16 15v14" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>
+        Heather Day
+      </a>
+      <small>Sweaters for the people you miss</small>
+    </header>
+
+    <section class="intro">
+      <h1>Heather Day, <em>long distance.</em></h1>
+      <p>On Heather Day we give each other sweaters. If your person is too far away to hand one over, make it here: pick the style and yarn, design what goes on the front, write them a note, and send it as a link.</p>
+    </section>
+
+    <main class="bench">
+      <div class="stage-col">
+        <div class="stage" id="stage"></div>
+        <dl class="label" id="label"></dl>
+      </div>
+
+      <form class="pattern-card" id="form" novalidate>
+        <div class="step">
+          <h2><span class="row">Row 1</span> Style</h2>
+          <p class="hint">The shape of the thing.</p>
+          <div class="chips" id="styles"></div>
+        </div>
+
+        <div class="step">
+          <h2><span class="row">Row 2</span> Yarn</h2>
+          <p class="hint">Main colour for the body, a second for the ribbing and pattern.</p>
+          <div class="swatch-group"><div class="lbl">Main <b id="mainName"></b></div><div class="swatches" id="mainSw"></div></div>
+          <div class="swatch-group"><div class="lbl">Accent <b id="accentName"></b></div><div class="swatches" id="accentSw"></div></div>
+          <div class="swatch-group" style="margin-top:14px"><div class="lbl">Fibre</div><div class="chips" id="fibres"></div></div>
+        </div>
+
+        <div class="step">
+          <h2><span class="row">Row 3</span> All-over pattern</h2>
+          <p class="hint">Knitted in your accent colour.</p>
+          <div class="chips" id="patterns"></div>
+        </div>
+
+        <div class="step">
+          <h2><span class="row">Row 4</span> Front design</h2>
+          <p class="hint">Pick a picture for the front, or draw your own on the knitting chart. Each square is one stitch.</p>
+          <div class="chips" id="motifs"></div>
+          <button type="button" class="linkish" id="customise" hidden>Change this design stitch by stitch</button>
+          <div class="editor" id="editor" hidden>
+            <div class="grid16" id="grid16" aria-label="Knitting chart, 16 by 16 stitches. Click or drag to fill stitches."></div>
+            <div class="editor-tools">
+              <p>Click or drag to knit a stitch. Start on a filled stitch to unpick instead.</p>
+              <div class="chips">
+                <button type="button" class="chip" id="clearGrid">Clear</button>
+                <button type="button" class="chip" id="invertGrid">Invert</button>
+                <button type="button" class="chip" id="flipGrid">Mirror</button>
+              </div>
+            </div>
+          </div>
+          <div class="swatch-group" style="margin-top:16px"><div class="lbl">Design colour <b id="detailName"></b></div><div class="swatches" id="detailSw"></div></div>
+        </div>
+
+        <div class="step">
+          <h2><span class="row">Row 5</span> Lettering &amp; size</h2>
+          <p class="hint">Initials, a name or a short word, knitted in the design colour. Leave it blank for none.</p>
+          <div class="two">
+            <div class="field"><label for="mono">Chest text <span id="monoCount">0/10</span></label><input id="mono" maxlength="10" placeholder="e.g. XOXO" autocomplete="off"></div>
+            <div class="field"><label for="size">Their size</label><select id="size"></select></div>
+          </div>
+        </div>
+
+        <div class="step">
+          <h2><span class="row">Row 6</span> Wrapping</h2>
+          <p class="hint">The background they'll see when they open your link. The gift box matches it.</p>
+          <div class="backdrops" id="backdrops"></div>
+          <div class="sublbl">Paper print</div>
+          <div class="prints" id="prints"></div>
+        </div>
+
+        <div class="step">
+          <h2><span class="row">Row 7</span> The note</h2>
+          <p class="hint">This is what they'll read when they open it.</p>
+          <div class="two">
+            <div class="field"><label for="to">To</label><input id="to" maxlength="40" placeholder="Their name" autocomplete="off"></div>
+            <div class="field"><label for="from">From</label><input id="from" maxlength="40" placeholder="Your name" autocomplete="off"></div>
+          </div>
+          <div class="field"><label for="note">Message <span id="noteCount">0/600</span></label><textarea id="note" maxlength="600" placeholder="Happy Heather Day! Wish I could give you this in person…"></textarea></div>
+          <div class="cta-row">
+            <button class="btn" type="submit">Wrap it up &amp; get link</button>
+            <button class="btn ghost" type="button" id="surprise">Surprise me</button>
+          </div>
+          <p class="err" id="err" hidden></p>
+        </div>
+      </form>
+    </main>
+  </div>
+  <footer>Heather Day · no distance too far for a sweater</footer>
+</div>
+
+<div class="sheet-back" id="sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h3 id="sheetTitle">It's wrapped.</h3>
+    <p id="sheetText">Send this link to them. When they open it, they'll unwrap the sweater and read your note.</p>
+    <div class="linkbox"><input id="link" readonly aria-label="Gift link"><button class="btn" type="button" id="copy">Copy</button></div>
+    <div class="cta-row">
+      <button class="btn ghost" type="button" id="preview">See what they'll see</button>
+      <button class="btn ghost" type="button" id="closeSheet">Keep editing</button>
+    </div>
+  </div>
+</div>
+
+<div id="recipient" hidden>
+  <div class="preview-banner" id="previewBanner" hidden>This is a preview of what they'll see. <button type="button" id="backToEdit">Back to editing</button></div>
+  <div class="wrap">
+    <section class="gift" id="gift">
+      <div class="gift-inner">
+        <h1 id="giftTitle"></h1>
+        <p class="sub" id="giftSub"></p>
+        <button class="box" id="box" type="button" aria-label="Open your gift">
+          <span class="base"></span>
+          <span class="ribbon-v"></span>
+          <span class="lid"></span>
+          <svg class="bow" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 50 C 30 10, 0 20, 8 42 C 14 56, 44 54, 60 50 Z M60 50 C 90 10, 120 20, 112 42 C 106 56, 76 54, 60 50 Z" fill="var(--tag)"/><circle cx="60" cy="50" r="9" fill="var(--tag)" stroke="rgba(0,0,0,.12)"/></svg>
+          <span class="tagline" id="boxTag"></span>
+        </button>
+        <span class="tap" id="tap">Tap the box to open it</span>
+
+        <div class="reveal" id="reveal" hidden>
+          <div class="stage" id="giftStage"></div>
+          <div class="reveal-side">
+            <div class="letter">
+              <span class="pin" aria-hidden="true"></span>
+              <div class="to" id="lTo"></div>
+              <p class="msg" id="lMsg"></p>
+              <div class="from" id="lFrom"></div>
+            </div>
+            <dl class="label" id="giftLabel"></dl>
+            <div><a class="btn" href="./" id="makeOne">Send one back</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ---------- catalogue ---------- */
+  const YARNS = [
+    ["heather", "Heather Grey", "#A9A6AE"], ["oat", "Oatmeal", "#DCCFB9"], ["snow", "Snow", "#F3F1EC"],
+    ["charcoal", "Charcoal", "#3C3A42"], ["midnight", "Midnight", "#1F2A44"], ["sky", "Sky", "#8DB4D6"],
+    ["forest", "Forest", "#2F5D45"], ["moss", "Moss", "#7C8A4A"], ["mustard", "Mustard", "#D3A12F"],
+    ["rust", "Rust", "#A34E2C"], ["cranberry", "Cranberry", "#9C2A3B"], ["blush", "Blush", "#E7B5B3"],
+    ["bloom", "Heather Bloom", "#8B6AA3"]
+  ];
+  const STYLES = [["crew", "Crew neck"], ["vneck", "V-neck"], ["turtle", "Turtleneck"], ["hoodie", "Hoodie"], ["cardigan", "Cardigan"]];
+  const PATTERNS = [["plain", "Plain"], ["stripes", "Stripes"], ["breton", "Breton"], ["fairisle", "Fair Isle"], ["hearts", "Hearts"], ["snow", "Snowflakes"], ["argyle", "Argyle"], ["block", "Colour block"]];
+  const FIBRES = [["merino", "Merino wool"], ["lambs", "Lambswool"], ["cashmere", "Cashmere"], ["cotton", "Organic cotton"]];
+  const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+
+  // Front designs, drawn as 16×16 knitting charts (# = a stitch in the design colour)
+  const MOTIFS = [
+    ["heart", "Heart", [
+      "................", "................", "...###....###...", "..#####..#####..", ".##############.", ".##############.", ".##############.", ".##############.",
+      "..############..", "...##########...", "....########....", ".....######.....", "......####......", ".......##.......", "................", "................"]],
+    ["star", "Star", [
+      "................", ".......##.......", "......####......", "......####......", ".....######.....", "################", ".##############.", "...##########...",
+      "....########....", "....########....", "...##########...", "...####..####...", "..####....####..", "..###......###..", ".##..........##.", "................"]],
+    ["tree", "Tree", [
+      ".......##.......", "......####......", ".....######.....", "....########....", "......####......", ".....######.....", "....########....", "...##########...",
+      ".....######.....", "....########....", "...##########...", "..############..", ".##############.", ".......##.......", ".......##.......", "................"]],
+    ["flake", "Snowflake", [
+      ".......##.......", ".....#.##.#.....", "......####......", ".#.....##.....#.", "..##...##...##..", "...##..##..##...", "....##.##.##....", "################",
+      "################", "....##.##.##....", "...##..##..##...", "..##...##...##..", ".#.....##.....#.", "......####......", ".....#.##.#.....", ".......##......."]],
+    ["cat", "Cat", [
+      "................", ".##..........##.", ".###........###.", ".####......####.", ".##############.", ".##############.", ".###..####..###.", ".###..####..###.",
+      ".##############.", ".######..######.", ".####.####.####.", "..############..", "...##########...", ".....######.....", "................", "................"]],
+    ["flower", "Flower", [
+      "................", "......####......", ".....######.....", "..##.######.##..", ".####.####.####.", ".######..######.", "..####....####..", "..####....####..",
+      ".######..######.", ".####.####.####.", "..##.######.##..", ".....######.....", "......####......", ".......##.......", ".......##.......", ".......##......."]],
+    ["moon", "Moon", [
+      "................", ".....####.......", "...####.........", "..####......#...", ".####......###..", ".###........#...", ".###............", ".###............",
+      ".###............", ".####.........#.", "..####.......##.", "..#######.####..", "...##########...", ".....######.....", "................", "................"]],
+    ["peaks", "Mountains", [
+      "................", "................", "................", "....#...........", "...###..........", "..#####.....#...", "..#####....###..", ".#######..#####.",
+      ".########.#####.", "################", "################", "################", "################", "................", "................", "................"]]
+  ];
+  const motifHex = rows => rows.map(r => parseInt(r.replace(/\./g, "0").replace(/#/g, "1"), 2).toString(16).padStart(4, "0")).join("");
+  const hexBits = hex => { const out = []; for (let i = 0; i < 16; i++) { const v = parseInt(hex.substr(i * 4, 4), 16); for (let c = 15; c >= 0; c--) out.push((v >> c) & 1); } return out; };
+  const bitsHex = bits => { let s = ""; for (let i = 0; i < 16; i++) { let v = 0; for (let c = 0; c < 16; c++) v = (v << 1) | bits[i * 16 + c]; s += v.toString(16).padStart(4, "0"); } return s; };
+  const EMPTY = "0".repeat(64);
+  function chestBits(st) {
+    if (st.g === "custom") return st.px && st.px !== EMPTY ? hexBits(st.px) : null;
+    const m = MOTIFS.find(x => x[0] === st.g);
+    return m ? hexBits(motifHex(m[2])) : null;
+  }
+
+  // Recipient backdrops: [id, name, [ground, ink, ink-soft, box/accent, accent-ink, stage]]; null = follows the viewer's light/dark theme
+  const BACKDROPS = [
+    ["heather", "Heather mist", null],
+    ["snow", "Snow day", ["#EEF2F6", "#1E2A36", "#5A6876", "#4F7CA8", "#FFFFFF", "#DFE6EE"]],
+    ["sky", "Winter sky", ["#CFE2F1", "#1B2A3A", "#4F6275", "#2F5D8A", "#FFFFFF", "#BDD5E8"]],
+    ["blush", "Blush", ["#F5DAD8", "#3A1F24", "#7A555A", "#B5485A", "#FFFFFF", "#EBC8C6"]],
+    ["butter", "Butter", ["#F4E6B5", "#3A3020", "#6E6248", "#C0563A", "#FFFFFF", "#E8D79F"]],
+    ["pine", "Pine", ["#1E3A2D", "#EEF4EC", "#AFC4B5", "#E0B04A", "#1E3A2D", "#29493A"]],
+    ["cranberry", "Cranberry", ["#6B1D2A", "#FBEDEF", "#E0B5BC", "#F3C9CF", "#6B1D2A", "#7D2735"]],
+    ["cocoa", "Cocoa", ["#3A2A23", "#F6ECE4", "#C9B5A8", "#D9A066", "#2A1E18", "#4A372E"]],
+    ["midnight", "Midnight", ["#141A2E", "#E9EBF5", "#A8AEC6", "#B492CC", "#141A2E", "#1F2742"]]
+  ];
+  const BD_VARS = ["--ground", "--ink", "--ink-soft", "--heather", "--heather-ink", "--stage", "--headline"];
+  // WCAG contrast ratio between two hex colours
+  const relLum = hex => {
+    const n = parseInt(hex.slice(1), 16);
+    const ch = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * ch(n >> 16) + 0.7152 * ch((n >> 8) & 255) + 0.0722 * ch(n & 255);
+  };
+  const contrast = (a, b) => { const x = relLum(a), y = relLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const lum = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
+  // Builds a readable palette around any colour the sender picks
+  function customPalette(hex) {
+    const light = lum(hex) > 0.55;
+    // accent: same hue, richer saturation, pushed dark on light grounds and light on dark ones
+    const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, dlt = mx - mn;
+    let h = 0, s = dlt ? dlt / (1 - Math.abs(2 * l - 1)) : 0;
+    if (dlt) h = mx === r ? ((g - b) / dlt) % 6 : mx === g ? (b - r) / dlt + 2 : (r - g) / dlt + 4;
+    h = (h * 60 + 360) % 360;
+    const hsl = (H, S, L) => {
+      const c = (1 - Math.abs(2 * L - 1)) * S, x = c * (1 - Math.abs((H / 60) % 2 - 1)), m = L - c / 2;
+      const [R, G, B] = H < 60 ? [c, x, 0] : H < 120 ? [x, c, 0] : H < 180 ? [0, c, x] : H < 240 ? [0, x, c] : H < 300 ? [x, 0, c] : [c, 0, x];
+      return "#" + [R, G, B].map(v => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("");
+    };
+    const acc = hsl(h, s < 0.08 ? s : Math.max(s, 0.5), light ? 0.34 : 0.74);
+
+    // Headline highlight: keep the accent if it stands out (3:1 for big bold text);
+    // otherwise use the opposite hue, at whichever lightness reads clearly and stays most colourful
+    let head = acc;
+    if (contrast(acc, hex) < 3) {
+      const hc = (h + 180) % 360, sc = s < 0.08 ? 0 : Math.max(s, 0.6);
+      const tries = [];
+      for (let L = 0.05; L <= 0.951; L += 0.025) { const c = hsl(hc, sc, L); tries.push([c, contrast(c, hex), L]); }
+      // prefer going the same way as the headline's main text (light text → light highlight), most colourful first
+      const groundL = relLum(hex);
+      const sameSide = t => (light ? relLum(t[0]) < groundL : relLum(t[0]) > groundL);
+      const byColour = (a, b) => Math.abs(a[2] - 0.5) - Math.abs(b[2] - 0.5);
+      const ok = tries.filter(t => t[1] >= 3);
+      const best = ok.filter(sameSide).sort(byColour)[0] || ok.sort(byColour)[0] || tries.sort((a, b) => b[1] - a[1])[0];
+      head = best[0];
+    }
+    return light
+      ? [hex, shade(hex, -0.84), shade(hex, -0.6), acc, lum(acc) > 0.6 ? "#221E26" : "#FFFFFF", shade(hex, -0.07), head]
+      : [hex, shade(hex, 0.9), shade(hex, 0.62), acc, lum(acc) > 0.6 ? shade(hex, -0.5) : "#FFFFFF", shade(hex, 0.08), head];
+  }
+  function paletteFor(st) {
+    if (st.bg === "custom" && st.bc) return customPalette(st.bc);
+    const b = BACKDROPS.find(x => x[0] === st.bg);
+    return b ? b[2] : null;
+  }
+
+  // Wrapping-paper prints: SVG tiles drawn in the backdrop's ink colour
+  const PRINTS = [
+    ["none", "Plain", () => ""],
+    ["dots", "Polka dot", c => `<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><g fill='${c}'><circle cx='7' cy='7' r='3.2'/><circle cx='21' cy='21' r='3.2'/></g></svg>`],
+    ["candy", "Candy stripe", c => `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M0 24 24 0H12L0 12ZM12 24h12V12Z' fill='${c}'/></svg>`],
+    ["gingham", "Gingham", c => `<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><g fill='${c}'><rect width='14' height='28' opacity='.6'/><rect width='28' height='14' opacity='.6'/></g></svg>`],
+    ["hearts", "Hearts", c => `<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><path d='M12 18c-5-4-5-8-2-8.5 1.3-.2 2 .8 2 1.8 0-1 .7-2 2-1.8 3 .5 3 4.5-2 8.5ZM34 40c-5-4-5-8-2-8.5 1.3-.2 2 .8 2 1.8 0-1 .7-2 2-1.8 3 .5 3 4.5-2 8.5Z' fill='${c}'/></svg>`],
+    ["stars", "Stars", c => `<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><path d='M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6ZM36 28l1.8 3.7 4 .5-3 2.8.8 4L36 37l-3.6 2 .8-4-3-2.8 4-.5Z' fill='${c}'/></svg>`],
+    ["snow", "Snowflakes", c => `<svg xmlns='http://www.w3.org/2000/svg' width='52' height='52'><g stroke='${c}' stroke-width='2' stroke-linecap='round' fill='none'><path d='M14 6v16M7 10l14 8M7 18l14-8'/><path d='M38 32v12M33 35l10 6M33 41l10-6'/></g></svg>`],
+    ["sweaters", "Tiny sweaters", c => `<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><path d='M10 8l5-2q3 2 6 0l5 2 4 9-4 2-2-4v12H12V15l-2 4-4-2ZM38 34l5-2q3 2 6 0l5 2 4 9-4 2-2-4v12H40V41l-2 4-4-2Z' fill='${c}'/></svg>`]
+  ];
+  function printURL(id, color) {
+    const p = PRINTS.find(x => x[0] === id);
+    let svg = p ? p[2](color) : "";
+    if (svg) svg = svg.replace(/(<svg[^>]*>)/, "$1<g opacity='.13'>").replace("</svg>", "</g></svg>");
+    return svg ? `url("data:image/svg+xml,${encodeURIComponent(svg)}")` : "none";
+  }
+
+  function applyBackdrop(st) {
+    const pal = st ? paletteFor(st) : null;
+    const root = document.documentElement;
+    BD_VARS.forEach((v, i) => (pal && pal[i] ? root.style.setProperty(v, pal[i]) : root.style.removeProperty(v)));
+    const ink = pal ? pal[1] : getComputedStyle(root).getPropertyValue("--ink").trim() || "#26222D";
+    const rec = document.getElementById("recipient");
+    rec.style.backgroundImage = st ? printURL(st.wp, ink) : "none";
+  }
+
+  const yarn = id => YARNS.find(y => y[0] === id) || YARNS[0];
+  const pick = (list, id, fallback) => (list.some(x => (x[0] ?? x) === id) ? id : fallback);
+
+  const DEFAULT = { s: "crew", m: "bloom", a: "snow", d: "snow", p: "fairisle", g: "heart", px: "", bg: "heather", bc: "", wp: "none", f: "merino", z: "M", t: "", to: "", fr: "", n: "" };
+  let state = { ...DEFAULT };
+
+  /* ---------- sweater drawing ---------- */
+  let uid = 0;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function shade(hex, amt) {
+    const n = parseInt(hex.slice(1), 16);
+    let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    const f = v => Math.max(0, Math.min(255, Math.round(amt < 0 ? v * (1 + amt) : v + (255 - v) * amt)));
+    return "#" + [f(r), f(g), f(b)].map(v => v.toString(16).padStart(2, "0")).join("");
+  }
+
+  function patternDefs(id, p, A) {
+    switch (p) {
+      case "stripes": return `<pattern id="${id}p" width="40" height="44" patternUnits="userSpaceOnUse" y="96"><rect width="40" height="15" fill="${A}"/></pattern>`;
+      case "breton": return `<pattern id="${id}p" width="40" height="18" patternUnits="userSpaceOnUse" y="100"><rect width="40" height="6" fill="${A}"/></pattern>`;
+      case "hearts": return `<pattern id="${id}p" width="46" height="46" patternUnits="userSpaceOnUse" x="8" y="10"><path d="M23 30 C 13 22, 13 14, 18.5 13 C 21 12.6, 23 14.5, 23 16.5 C 23 14.5, 25 12.6, 27.5 13 C 33 14, 33 22, 23 30 Z" fill="${A}"/></pattern>`;
+      case "snow": return `<pattern id="${id}p" width="52" height="52" patternUnits="userSpaceOnUse" x="4"><g stroke="${A}" stroke-width="2.2" stroke-linecap="round" transform="translate(26 26)"><path d="M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5"/><path d="M-3-7 0-4 3-7M-3 7 0 4 3 7" fill="none"/></g></pattern>`;
+      case "argyle": return `<pattern id="${id}p" width="56" height="76" patternUnits="userSpaceOnUse" x="4" y="100"><path d="M28 0 56 38 28 76 0 38Z" fill="${A}" opacity=".85"/><path d="M0 0 56 76M56 0 0 76" stroke="${A}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/></pattern>`;
+      default: return "";
+    }
+  }
+
+  function patternLayer(id, p, A, M) {
+    if (p === "plain") return "";
+    if (p === "block") return `<rect x="0" y="210" width="400" height="200" fill="${A}"/><path d="M0 206h400" stroke="${shade(A, -0.25)}" stroke-width="4" stroke-dasharray="6 5"/>`;
+    if (p === "fairisle") {
+      // a yoke band of diamonds and dots + a second band at the hem
+      let s = `<rect x="0" y="104" width="400" height="56" fill="${A}"/>`;
+      for (let x = -10; x < 420; x += 28) s += `<path d="M${x} 132 l14 -18 14 18 -14 18z" fill="${M}"/><circle cx="${x + 14}" cy="132" r="3.2" fill="${A}"/>`;
+      for (let x = 0; x < 420; x += 14) s += `<rect x="${x}" y="96" width="7" height="7" fill="${A}"/><rect x="${x + 7}" y="161" width="7" height="7" fill="${A}"/>`;
+      s += `<rect x="0" y="300" width="400" height="10" fill="${A}"/>`;
+      for (let x = 0; x < 420; x += 16) s += `<path d="M${x} 322 l8 -10 8 10z" fill="${A}"/>`;
+      return s;
+    }
+    return `<rect width="400" height="420" fill="url(#${id}p)"/>`;
+  }
+
+  function sweaterSVG(st) {
+    const id = "sw" + (++uid);
+    const M = yarn(st.m)[2], A = yarn(st.a)[2], D = yarn(st.d)[2];
+    const Mdk = shade(M, -0.18), Adk = shade(A, -0.2), inside = shade(M, -0.45);
+    const hood = st.s === "hoodie", card = st.s === "cardigan";
+
+    const sleeveL = "M120 74 L78 96 Q62 106 57 132 L38 296 L86 302 L114 156 Z";
+    const sleeveR = "M280 74 L322 96 Q338 106 343 132 L362 296 L314 302 L286 156 Z";
+    const body = "M150 58 Q200 80 250 58 L282 72 Q291 80 291 102 L289 340 L111 340 L109 102 Q109 80 118 72 Z";
+
+    const rib = `<pattern id="${id}r" width="6" height="10" patternUnits="userSpaceOnUse"><rect width="6" height="10" fill="${A}"/><rect width="2" height="10" fill="${Adk}"/></pattern>`;
+    const knit = `<pattern id="${id}k" width="10" height="9" patternUnits="userSpaceOnUse"><path d="M1 1 5 7 9 1" fill="none" stroke="#000" stroke-width="1.1" stroke-linecap="round"/></pattern>`;
+
+    // neckline + style extras (drawn on top)
+    let neck = "", back = "", extras = "";
+    if (st.s === "crew" || hood) {
+      neck = `<path d="M152 58 Q200 98 248 58 Q200 74 152 58Z" fill="${inside}"/><path d="M150 57 Q200 100 250 57" fill="none" stroke="url(#${id}r)" stroke-width="13" stroke-linecap="round"/>`;
+    } else if (st.s === "vneck" || card) {
+      neck = `<path d="M154 58 L200 ${card ? 150 : 124} L246 58 Q200 70 154 58Z" fill="${inside}"/><path d="M151 56 L200 ${card ? 152 : 128} L249 56" fill="none" stroke="url(#${id}r)" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>`;
+    } else if (st.s === "turtle") {
+      neck = `<path d="M160 64 L162 26 Q200 16 238 26 L240 64 Q200 78 160 64Z" fill="url(#${id}r)"/><path d="M162 26 Q200 36 238 26" fill="none" stroke="${Adk}" stroke-width="3"/><path d="M160 46 Q200 58 240 46" fill="none" stroke="${Adk}" stroke-width="2" opacity=".6"/>`;
+    }
+    if (hood) {
+      back = `<path d="M146 64 Q138 8 200 4 Q262 8 254 64 Q200 40 146 64Z" fill="${Mdk}"/><path d="M160 60 Q160 22 200 20 Q240 22 240 60 Q200 48 160 60Z" fill="${inside}"/>`;
+      extras = `<path d="M140 280 L160 250 L240 250 L260 280 L260 326 L140 326 Z" fill="${Mdk}" opacity=".55"/><path d="M140 280 L160 250 L240 250 L260 280" fill="none" stroke="${shade(M, -0.3)}" stroke-width="2" stroke-dasharray="4 3"/>`;
+    }
+    if (card) {
+      extras = `<rect x="194" y="150" width="12" height="216" fill="url(#${id}r)"/>` +
+        [176, 212, 248, 284, 320].map(y => `<circle cx="200" cy="${y}" r="5.5" fill="${D}" stroke="${shade(D, -0.35)}" stroke-width="1.5"/><path d="M198 ${y - 1}h4M198 ${y + 1}h4" stroke="${shade(D, -0.4)}" stroke-width="1"/>`).join("");
+    }
+
+    // front design (knitting chart) + lettering, laid out per style
+    const t = (st.t || "").trim();
+    const bits = chestBits(st);
+    const fi = st.p === "fairisle";
+    let cs = card ? 3.2 : hood ? 4.6 : 5.5;
+    const gx = card ? 247 : 200, w = 16 * cs;
+    const top = fi ? 176 : card ? 140 : hood ? 126 : 116;
+    let gy = 0, ty = 0, tmax = 64;
+    if (card) { gy = top; ty = bits ? top + w + 16 : (fi ? 206 : 190); tmax = 22; }
+    else if (hood) { gy = top; ty = bits ? 290 : (fi ? 212 : 200); tmax = bits ? 24 : 48; }
+    else if (bits && t) { gy = top; ty = top + w + 22; tmax = fi ? 24 : 30; }
+    else if (bits) { gy = fi ? 190 : 146; }
+    else { ty = fi ? 230 : 214; }
+
+    let chest = "";
+    if (bits) {
+      const x0 = gx - w / 2;
+      let d = "";
+      bits.forEach((b, i) => { if (b) d += `M${(x0 + (i % 16) * cs).toFixed(2)} ${(gy + Math.floor(i / 16) * cs).toFixed(2)}h${cs + .25}v${cs + .25}h${-(cs + .25)}z`; });
+      chest += `<defs><pattern id="${id}v" width="${cs}" height="${cs}" patternUnits="userSpaceOnUse" x="${x0}" y="${gy}"><path d="M${cs * .18} ${cs * .2} L${cs * .5} ${cs * .82} L${cs * .82} ${cs * .2}" fill="none" stroke="${shade(D, -0.28)}" stroke-width="${cs * .16}" stroke-linecap="round"/></pattern></defs>
+        <path d="${d}" fill="${D}"/><path d="${d}" fill="url(#${id}v)" opacity=".7"/>`;
+    }
+    if (t) {
+      const len = [...t].length;
+      const size = Math.min(tmax, len <= 2 ? 64 : len <= 4 ? 46 : len <= 7 ? 32 : 26);
+      const font = `font-family="Bricolage Grotesque, Avenir Next, system-ui, sans-serif" font-weight="800" font-size="${size}" letter-spacing="1"`;
+      chest += `<text x="${gx}" y="${ty}" text-anchor="middle" dominant-baseline="middle" ${font} fill="${D}" stroke="${shade(D, -0.3)}" stroke-width=".8" paint-order="stroke">${esc(t)}</text>
+        <text x="${gx}" y="${ty}" text-anchor="middle" dominant-baseline="middle" ${font} fill="url(#${id}k)" opacity=".18">${esc(t)}</text>`;
+    }
+    const mono = chest;
+
+    const pat = patternLayer(id, st.p, A, M);
+    return `<svg class="sweater" viewBox="0 0 400 400" role="img" aria-label="${esc(describe(st))}" xmlns="http://www.w3.org/2000/svg">
+      <defs>${rib}${knit}${patternDefs(id, st.p, A)}
+        <clipPath id="${id}b"><path d="${body}"/></clipPath>
+        <clipPath id="${id}s"><path d="${sleeveL}"/><path d="${sleeveR}"/></clipPath>
+      </defs>
+      ${back}
+      <g>
+        <path d="${sleeveL}" fill="${Mdk}"/><path d="${sleeveR}" fill="${Mdk}"/>
+        <g clip-path="url(#${id}s)" opacity=".9">${st.p === "block" || st.p === "fairisle" ? "" : pat}${st.p === "fairisle" ? `<rect x="0" y="240" width="400" height="14" fill="${A}"/>` : ""}${st.p === "block" ? `<rect x="0" y="210" width="400" height="200" fill="${shade(A, -0.1)}"/>` : ""}<rect width="400" height="400" fill="url(#${id}k)" opacity=".1"/></g>
+        <path d="M38 296 L86 302 L83 330 L34 324 Z" fill="url(#${id}r)"/><path d="M362 296 L314 302 L317 330 L366 324 Z" fill="url(#${id}r)"/>
+      </g>
+      <path d="${body}" fill="${M}"/>
+      <g clip-path="url(#${id}b)">${pat}<rect width="400" height="400" fill="url(#${id}k)" opacity=".1"/>
+        <path d="M120 74 Q128 200 118 340" stroke="#000" stroke-opacity=".08" stroke-width="8" fill="none"/><path d="M280 74 Q272 200 282 340" stroke="#000" stroke-opacity=".08" stroke-width="8" fill="none"/>
+      </g>
+      <rect x="110" y="336" width="180" height="30" rx="5" fill="url(#${id}r)"/>
+      ${extras}${neck}${mono}
+    </svg>`;
+  }
+
+  function describe(st) {
+    const style = STYLES.find(s => s[0] === st.s)[1];
+    const pat = PATTERNS.find(p => p[0] === st.p)[1];
+    const motif = st.g === "custom" ? (chestBits(st) ? "a hand-drawn design" : "") : (MOTIFS.find(m => m[0] === st.g) || [, ""])[1].toLowerCase();
+    const extras = [motif && (st.g === "custom" ? motif : `a ${motif}`), st.t.trim() && `"${st.t.trim()}"`].filter(Boolean).join(" and ");
+    return `${yarn(st.m)[1]} ${style.toLowerCase()} with ${yarn(st.a)[1].toLowerCase()} ${pat === "Plain" ? "trim" : pat.toLowerCase()}${extras ? `, ${extras} on the front` : ""}`;
+  }
+  function designName(st) {
+    if (st.g === "custom") return chestBits(st) ? "Hand-drawn chart" : "None";
+    const m = MOTIFS.find(x => x[0] === st.g);
+    return m ? m[1] : "None";
+  }
+
+  function labelHTML(st) {
+    const rows = [
+      ["Style", STYLES.find(s => s[0] === st.s)[1]],
+      ["Yarn", `${yarn(st.m)[1]} / ${yarn(st.a)[1]}`],
+      ["Front", designName(st) + (st.t.trim() ? ` + "${st.t.trim()}"` : "")],
+      ["Fibre", `100% ${FIBRES.find(f => f[0] === st.f)[1]}`],
+      ["Size", st.z],
+      ["Knit for", st.to.trim() || "Someone far away"],
+      ["Care", "Hand wash cold · dry flat"]
+    ];
+    return rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+  }
+
+  /* ---------- encoding the gift into the link ---------- */
+  function encode(st) {
+    const o = { ...st };
+    if (o.g !== "custom") delete o.px; // keep links short
+    const json = JSON.stringify(o);
+    const bytes = new TextEncoder().encode(json);
+    let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function decode(str) {
+    try {
+      const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return sanitize(JSON.parse(new TextDecoder().decode(bytes)));
+    } catch (e) { return null; }
+  }
+  function sanitize(o) {
+    if (!o || typeof o !== "object") return null;
+    const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+    return {
+      s: pick(STYLES, o.s, DEFAULT.s), m: pick(YARNS, o.m, DEFAULT.m), a: pick(YARNS, o.a, DEFAULT.a), d: pick(YARNS, o.d, DEFAULT.d),
+      p: pick(PATTERNS, o.p, DEFAULT.p), f: pick(FIBRES, o.f, DEFAULT.f),
+      bc: typeof o.bc === "string" && /^#[0-9a-f]{6}$/i.test(o.bc) ? o.bc.toLowerCase() : "",
+      bg: o.bg === "custom" && /^#[0-9a-f]{6}$/i.test(o.bc || "") ? "custom" : pick(BACKDROPS, o.bg, "heather"),
+      wp: pick(PRINTS, o.wp, "none"),
+      g: o.g === "custom" || o.g === "none" ? o.g : pick(MOTIFS, o.g, "none"),
+      px: typeof o.px === "string" && /^[0-9a-f]{64}$/.test(o.px) ? o.px : "", z: SIZES.includes(o.z) ? o.z : "M",
+      t: str(o.t, 10), to: str(o.to, 40), fr: str(o.fr, 40), n: str(o.n, 600)
+    };
+  }
+
+  /* ---------- maker UI ---------- */
+  const $ = s => document.querySelector(s);
+
+  function chips(el, list, key) {
+    el.innerHTML = "";
+    list.forEach(([id, name]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = name; b.dataset.id = id;
+      b.addEventListener("click", () => { state[key] = id; render(); });
+      el.appendChild(b);
+    });
+  }
+  function swatches(el, key) {
+    el.innerHTML = "";
+    YARNS.forEach(([id, name, hex]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "sw"; b.style.backgroundColor = hex; b.title = name; b.dataset.id = id;
+      b.setAttribute("aria-label", name);
+      b.addEventListener("click", () => { state[key] = id; render(); });
+      el.appendChild(b);
+    });
+  }
+
+  chips($("#styles"), STYLES, "s");
+  chips($("#patterns"), PATTERNS, "p");
+  chips($("#fibres"), FIBRES, "f");
+  swatches($("#mainSw"), "m");
+  swatches($("#accentSw"), "a");
+  swatches($("#detailSw"), "d");
+  $("#size").innerHTML = SIZES.map(s => `<option>${s}</option>`).join("");
+
+  /* front design picker */
+  const miniSVG = bits => {
+    let d = ""; bits.forEach((b, i) => { if (b) d += `M${i % 16} ${Math.floor(i / 16)}h1v1h-1z`; });
+    return `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`;
+  };
+  (() => {
+    const el = $("#motifs");
+    const add = (id, name, icon) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip motif-chip"; b.dataset.id = id;
+      b.innerHTML = (icon || "") + `<span>${esc(name)}</span>`;
+      b.addEventListener("click", () => {
+        state.g = id;
+        if (id === "custom" && !state.px) state.px = EMPTY;
+        render();
+      });
+      el.appendChild(b);
+    };
+    add("none", "None");
+    MOTIFS.forEach(([id, name, rows]) => add(id, name, miniSVG(hexBits(motifHex(rows)))));
+    add("custom", "Draw your own", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`);
+  })();
+
+  $("#customise").addEventListener("click", () => {
+    const b = chestBits(state);
+    state.px = b ? bitsHex(b) : EMPTY;
+    state.g = "custom";
+    render();
+  });
+
+  /* wrapping picker */
+  BACKDROPS.forEach(([id, name, c]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "bd"; b.dataset.id = id;
+    b.style.background = c ? c[0] : "var(--ground)";
+    b.style.color = c ? c[1] : "var(--ink)";
+    b.style.setProperty("--b-acc", c ? c[3] : "var(--heather)");
+    b.innerHTML = `<span class="mini" aria-hidden="true"></span><span>${esc(name)}</span>`;
+    b.addEventListener("click", () => { state.bg = id; render(); });
+    $("#backdrops").appendChild(b);
+  });
+  // "Any colour" tile: a native colour picker laid over the tile
+  (() => {
+    const lab = document.createElement("label");
+    lab.className = "bd any"; lab.dataset.id = "custom"; lab.id = "bdAny";
+    lab.innerHTML = `<input type="color" id="bgColor" value="#8b6aa3" aria-label="Pick any background colour"><span class="mini" aria-hidden="true"></span><span>Any colour</span>`;
+    $("#backdrops").appendChild(lab);
+    $("#bgColor").addEventListener("input", e => { state.bg = "custom"; state.bc = e.target.value.toLowerCase(); render(); });
+  })();
+
+  // Paper print tiles (previews redrawn in the chosen background's colours)
+  PRINTS.forEach(([id, name]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "pr"; b.dataset.id = id;
+    b.innerHTML = `<span class="paper" aria-hidden="true"></span><span>${esc(name)}</span>`;
+    b.addEventListener("click", () => { state.wp = id; render(); });
+    $("#prints").appendChild(b);
+  });
+  function syncWrapping() {
+    const pal = paletteFor(state);
+    const ground = pal ? pal[0] : "var(--ground)";
+    const ink = pal ? pal[1] : getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#26222D";
+    document.querySelectorAll("#prints .pr").forEach(b => {
+      const paper = b.querySelector(".paper");
+      paper.style.backgroundColor = ground;
+      paper.style.backgroundImage = printURL(b.dataset.id, ink);
+    });
+    const any = $("#bdAny");
+    any.setAttribute("aria-pressed", String(state.bg === "custom"));
+    any.classList.toggle("set", state.bg === "custom");
+    if (state.bg === "custom" && state.bc) {
+      const p = customPalette(state.bc);
+      any.style.background = p[0]; any.style.color = p[1]; any.style.setProperty("--b-acc", p[3]);
+      $("#bgColor").value = state.bc;
+    } else {
+      any.style.background = ""; any.style.color = ""; any.style.setProperty("--b-acc", "#FFFDF8");
+    }
+  }
+
+  /* knitting chart editor */
+  const gridEl = $("#grid16");
+  for (let i = 0; i < 256; i++) gridEl.appendChild(document.createElement("span"));
+  const cells = [...gridEl.children];
+  let painting = null;
+  function cellAt(e) {
+    const r = gridEl.getBoundingClientRect();
+    const c = Math.floor((e.clientX - r.left) / r.width * 16), row = Math.floor((e.clientY - r.top) / r.height * 16);
+    return c >= 0 && c < 16 && row >= 0 && row < 16 ? row * 16 + c : -1;
+  }
+  function paint(e) {
+    const i = cellAt(e); if (i < 0) return;
+    const bits = hexBits(state.px || EMPTY);
+    if (painting === null) painting = bits[i] ? 0 : 1;
+    if (bits[i] === painting) return;
+    bits[i] = painting; state.px = bitsHex(bits); render();
+  }
+  gridEl.addEventListener("pointerdown", e => { e.preventDefault(); painting = null; gridEl.setPointerCapture(e.pointerId); paint(e); });
+  gridEl.addEventListener("pointermove", e => { if (gridEl.hasPointerCapture(e.pointerId)) paint(e); });
+  gridEl.addEventListener("pointerup", () => { painting = null; });
+  $("#clearGrid").addEventListener("click", () => { state.px = EMPTY; render(); });
+  $("#invertGrid").addEventListener("click", () => { state.px = bitsHex(hexBits(state.px || EMPTY).map(b => 1 - b)); render(); });
+  $("#flipGrid").addEventListener("click", () => {
+    const b = hexBits(state.px || EMPTY), out = [];
+    for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) out.push(b[r * 16 + 15 - c]);
+    state.px = bitsHex(out); render();
+  });
+  function syncEditor() {
+    const custom = state.g === "custom";
+    $("#editor").hidden = !custom;
+    $("#customise").hidden = custom || state.g === "none";
+    if (!custom) return;
+    gridEl.style.setProperty("--stitch", yarn(state.d)[2]);
+    gridEl.style.setProperty("--fabric", yarn(state.m)[2]);
+    const bits = hexBits(state.px || EMPTY);
+    cells.forEach((c, i) => c.classList.toggle("on", !!bits[i]));
+  }
+
+  const bindText = (sel, key, counter, max) => {
+    const el = $(sel);
+    el.addEventListener("input", () => {
+      state[key] = el.value;
+      if (counter) $(counter).textContent = `${[...el.value].length}/${max}`;
+      render(false);
+    });
+  };
+  bindText("#mono", "t", "#monoCount", 10);
+  bindText("#to", "to");
+  bindText("#from", "fr");
+  bindText("#note", "n", "#noteCount", 600);
+  $("#size").addEventListener("change", e => { state.z = e.target.value; render(false); });
+
+  function syncPressed() {
+    const set = (sel, val) => document.querySelectorAll(sel + " [data-id]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === val)));
+    set("#styles", state.s); set("#patterns", state.p); set("#fibres", state.f); set("#motifs", state.g); set("#backdrops", state.bg); set("#prints", state.wp);
+    syncWrapping();
+    syncEditor();
+    set("#mainSw", state.m); set("#accentSw", state.a); set("#detailSw", state.d);
+    $("#mainName").textContent = yarn(state.m)[1];
+    $("#accentName").textContent = yarn(state.a)[1];
+    $("#detailName").textContent = yarn(state.d)[1];
+  }
+  function syncFields() {
+    $("#mono").value = state.t; $("#to").value = state.to; $("#from").value = state.fr; $("#note").value = state.n; $("#size").value = state.z;
+    $("#monoCount").textContent = `${[...state.t].length}/10`;
+    $("#noteCount").textContent = `${[...state.n].length}/600`;
+  }
+
+  function render() {
+    syncPressed();
+    $("#stage").innerHTML = sweaterSVG(state) + `<span class="hanger-note">${esc(describe(state))}</span>`;
+    $("#label").innerHTML = labelHTML(state);
+    saveDraft();
+  }
+
+  function saveDraft() { try { localStorage.setItem("hd-draft", JSON.stringify(state)); } catch (e) {} }
+  function loadDraft() { try { const d = sanitize(JSON.parse(localStorage.getItem("hd-draft"))); if (d) state = d; } catch (e) {} }
+
+  $("#surprise").addEventListener("click", () => {
+    const r = a => a[Math.floor(Math.random() * a.length)];
+    const m = r(YARNS)[0];
+    let a = r(YARNS)[0]; while (a === m) a = r(YARNS)[0];
+    Object.assign(state, { s: r(STYLES)[0], m, a, d: a, p: r(PATTERNS)[0], f: r(FIBRES)[0], g: r(MOTIFS)[0] });
+    render();
+  });
+
+  function giftLink() {
+    return location.href.split("#")[0] + "#gift=" + encode(state);
+  }
+
+  $("#form").addEventListener("submit", e => {
+    e.preventDefault();
+    const err = $("#err");
+    if (!state.to.trim() || !state.fr.trim()) {
+      err.textContent = "Add who it's to and who it's from so they know it's for them.";
+      err.hidden = false;
+      (!state.to.trim() ? $("#to") : $("#from")).focus();
+      return;
+    }
+    err.hidden = true;
+    $("#link").value = giftLink();
+    $("#sheetTitle").textContent = `It's wrapped for ${state.to.trim()}.`;
+    $("#sheetText").textContent = `Send this link to ${state.to.trim()} however you usually talk: text, email, DMs. When they open it, they'll unwrap their Heather Day sweater and read your note.`;
+    $("#copy").textContent = "Copy";
+    $("#sheet").hidden = false;
+    $("#copy").focus();
+  });
+
+  $("#copy").addEventListener("click", async () => {
+    const input = $("#link");
+    try { await navigator.clipboard.writeText(input.value); $("#copy").textContent = "Copied"; }
+    catch (e) { input.focus(); input.select(); $("#copy").textContent = "Press Ctrl/⌘ C"; }
+  });
+  $("#closeSheet").addEventListener("click", () => { $("#sheet").hidden = true; });
+  $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") $("#sheet").hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") $("#sheet").hidden = true; });
+
+  $("#preview").addEventListener("click", () => {
+    $("#sheet").hidden = true;
+    showGift({ ...state }, true);
+  });
+  $("#backToEdit").addEventListener("click", showMaker);
+
+  /* ---------- recipient view ---------- */
+  function showGift(g, isPreview) {
+    $("#maker").hidden = true;
+    $("#recipient").hidden = false;
+    $("#previewBanner").hidden = !isPreview;
+    applyBackdrop(g);
+    const gift = $("#gift");
+    gift.classList.remove("opened");
+    $("#reveal").hidden = true;
+    $("#box").hidden = false;
+    $("#tap").hidden = false;
+
+    const from = g.fr.trim() || "Someone", to = g.to.trim();
+    $("#giftTitle").innerHTML = `${esc(from)} sent you <em>a Heather Day sweater.</em>`;
+    $("#giftSub").textContent = to ? `Happy Heather Day, ${to}. It came a long way to get here.` : "Happy Heather Day. It came a long way to get here.";
+    $("#boxTag").textContent = to ? `for ${to}` : "for you";
+    $("#giftStage").innerHTML = sweaterSVG(g);
+    $("#giftLabel").innerHTML = labelHTML(g);
+    $("#lTo").textContent = to ? `Dear ${to},` : "Hello,";
+    $("#lMsg").textContent = g.n.trim() || "Happy Heather Day! Wish I could give you this in person. Stay warm.";
+    $("#lFrom").textContent = `— ${from}`;
+    document.title = `A Heather Day sweater from ${from}`;
+    window.scrollTo(0, 0);
+    $("#box").onclick = () => {
+      gift.classList.add("opened");
+      const delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650;
+      setTimeout(() => { $("#box").hidden = true; $("#tap").hidden = true; $("#reveal").hidden = false; }, delay);
+    };
+    $("#makeOne").onclick = e => {
+      if (isPreview) { e.preventDefault(); showMaker(); return; }
+      e.preventDefault();
+      history.replaceState(null, "", location.href.split("#")[0]);
+      // start a sweater going back the other way
+      state = { ...DEFAULT, to: g.fr.trim(), fr: g.to.trim() }; syncFields(); showMaker();
+    };
+  }
+  function showMaker() {
+    $("#recipient").hidden = true;
+    $("#maker").hidden = false;
+    applyBackdrop(null);
+    document.title = "Heather Day";
+    render();
+  }
+
+  /* ---------- boot ---------- */
+  function route() {
+    const m = location.hash.match(/^#gift=([A-Za-z0-9_-]+)/);
+    if (m) {
+      const g = decode(m[1]);
+      if (g) { showGift(g, false); return; }
+    }
+    showMaker();
+  }
+  loadDraft();
+  syncFields();
+  route();
+  window.addEventListener("hashchange", route);
+})();
+</script>
+</body>
+</html>
