@@ -9,28 +9,28 @@
 <meta property="og:site_name" content="Heather Day">
 <meta property="og:title" content="You've been sent a Heather Day sweater">
 <meta property="og:description" content="Someone far away made you a sweater for Heather Day. Open it to unwrap it and read their note.">
-<!-- Link preview picture. Replace YOUR-USERNAME with your GitHub username (see the publishing guide). -->
 <meta property="og:image" content="https://lunanam23.github.io/heather-day/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A purple Fair Isle sweater with a heart on the front and a tag that says 'for you'.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#7A5A92">
+<meta name="theme-color" content="#7B4C86">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;700&display=swap">
 <style>
 /* Layout: a two-column workbench — the sweater on a felt stage at left, the knitting pattern (controls) at right; stacks on phones. */
 :root {
-  --ground: #E9E6EC;      /* heather-grey with a violet bias */
-  --panel: #F6F4F7;
-  --stage: #DCD7E0;
-  --ink: #26222D;
-  --ink-soft: #5F5868;
-  --line: #CFC8D6;
-  --heather: #7A5A92;     /* heather flower */
+  --ground: #F2EBE2;      /* oatmeal wool */
+  --panel: #FBF7F1;
+  --stage: #E8DDD2;
+  --ink: #2F2230;         /* plum-black */
+  --ink-soft: #6F5E66;
+  --line: #DED0C3;
+  --heather: #7B4C86;     /* heather flower */
   --heather-ink: #FFFFFF;
   --tag: #FFFDF8;
+  --honey: #C98F3C;       /* wooden pegs, lamplight */
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --body: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
   --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
@@ -39,13 +39,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ground: #1C1A21; --panel: #25222B; --stage: #2E2A35; --ink: #EEEAF2; --ink-soft: #ABA3B5;
-    --line: #3D3846; --heather: #B492CC; --heather-ink: #1C1A21; --tag: #F4F0E8; color-scheme: dark;
+    --ground: #221A1E; --panel: #2C2328; --stage: #352A30; --ink: #F4EAE3; --ink-soft: #BCA9A6;
+    --line: #46373E; --heather: #CFA2D6; --heather-ink: #221A1E; --tag: #F6EFE4; --honey: #E0B15E; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --ground: #1C1A21; --panel: #25222B; --stage: #2E2A35; --ink: #EEEAF2; --ink-soft: #ABA3B5;
-  --line: #3D3846; --heather: #B492CC; --heather-ink: #1C1A21; --tag: #F4F0E8; color-scheme: dark;
+  --ground: #221A1E; --panel: #2C2328; --stage: #352A30; --ink: #F4EAE3; --ink-soft: #BCA9A6;
+  --line: #46373E; --heather: #CFA2D6; --heather-ink: #221A1E; --tag: #F6EFE4; --honey: #E0B15E; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -62,7 +62,7 @@ body {
 /* heathered fleck over the whole page */
 body::after {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .35; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .38 0 0 0 0 .32 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .wrap {
   position: relative; z-index: 1;
@@ -75,7 +75,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 /* header */
 header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px 8px; }
-.wordmark { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.wordmark { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; white-space: nowrap; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
 .wordmark svg { width: 28px; height: 28px; }
 .top small { color: var(--ink-soft); font-size: .9rem; }
 
@@ -140,6 +140,7 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 }
 .field textarea { min-height: 130px; resize: vertical; font-family: var(--hand); font-size: 1.4rem; line-height: 1.25; }
 .field input:focus, .field textarea:focus { border-color: var(--heather); outline: none; }
+.mono-field { max-width: 320px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 18px; }
@@ -153,6 +154,57 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .err { color: #B3261E; font-size: .9rem; margin: 0; }
 :root[data-theme="dark"] .err { color: #FFB4AB; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .err { color: #FFB4AB; } }
+
+/* header nav */
+.top nav { display: flex; gap: 10px; align-items: center; }
+.btn.small { padding: 9px 18px; font-size: .92rem; }
+
+/* knitted divider: two rows of stitches */
+.knit-band {
+  height: 18px; background: var(--heather); opacity: .3;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='18'%3E%3Cpath d='M2 1.5 8 8 14 1.5M2 10.5 8 17 14 10.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x left center / 16px 18px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='18'%3E%3Cpath d='M2 1.5 8 8 14 1.5M2 10.5 8 17 14 10.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x left center / 16px 18px;
+}
+
+/* ===== homepage ===== */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: center; padding-block: 24px 36px; }
+.hero .hello { font-family: var(--hand); font-weight: 700; font-size: 2rem; color: var(--honey); margin: 0; display: inline-block; transform: rotate(-3deg); }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: .98; letter-spacing: -.035em; margin: 6px 0 18px; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--heather); }
+.hero .lede { font-size: 1.14rem; color: var(--ink-soft); max-width: 31rem; margin: 0 0 26px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.line-wrap { position: relative; aspect-ratio: 600 / 290; width: 100%; max-width: 100%; }
+.line-wrap .rope { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hang { position: absolute; width: 34%; transform-origin: 50% 12%; animation: sway 5.5s ease-in-out infinite; }
+.hang svg.sweater { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 14px rgba(60, 30, 40, .18)); }
+.hang .peg { position: absolute; top: 11.5%; width: 4.5%; height: 9%; background: var(--honey); border-radius: 3px; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .18); }
+.hang .peg.l { left: 35%; } .hang .peg.r { left: 60.5%; }
+@keyframes sway { 0%, 100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } }
+
+.section { padding-block: 40px; }
+.section .big { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 3.8vw, 2.6rem); letter-spacing: -.03em; line-height: 1.05; margin: 0 0 8px; text-wrap: balance; }
+.section .sub { color: var(--ink-soft); margin: 0 0 26px; max-width: 38rem; font-size: 1.05rem; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; list-style: none; padding: 0; margin: 0; }
+.steps li { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 22px 22px 24px; display: grid; gap: 8px; align-content: start; }
+.steps .num { font-family: var(--hand); font-weight: 700; font-size: 2.6rem; line-height: .9; color: var(--honey); }
+.steps h3 { font-family: var(--display); font-weight: 600; font-size: 1.25rem; margin: 0; }
+.steps p { margin: 0; color: var(--ink-soft); }
+.basket { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.knit-card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 12px 12px 18px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.knit-card .pic { background: var(--stage); border-radius: 16px; aspect-ratio: 1 / .92; display: grid; place-items: center; padding: 8px; margin-bottom: 6px; }
+.knit-card .pic svg { width: 100%; height: 100%; filter: drop-shadow(0 10px 10px rgba(60, 30, 40, .16)); }
+.knit-card h3 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin: 0 6px; }
+.knit-card .for { font-family: var(--hand); font-size: 1.4rem; line-height: 1.1; color: var(--ink-soft); margin: 0 6px 6px; }
+.knit-card .btn { justify-self: start; margin-left: 6px; }
+.hug {
+  background: var(--heather); color: var(--heather-ink); border-radius: 28px; padding: 44px 24px; margin-block: 24px 48px;
+  display: grid; gap: 12px; justify-items: center; text-align: center; position: relative; overflow: hidden;
+}
+.hug::before { content: ""; position: absolute; inset: 0; opacity: .12; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 10px); pointer-events: none; }
+.hug > * { position: relative; }
+.hug .hand { font-family: var(--hand); font-size: 1.7rem; margin: 0; opacity: .9; }
+.hug h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 4.2vw, 2.8rem); letter-spacing: -.03em; line-height: 1.05; margin: 0 0 8px; text-wrap: balance; max-width: 30rem; }
+.hug .btn { background: var(--tag); color: #2F2230; }
 
 /* knitting chart editor */
 .editor { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px; margin-top: 14px; align-items: start; }
@@ -172,9 +224,9 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 @media (max-width: 520px) { .editor { grid-template-columns: minmax(0, 1fr); } }
 
 /* wrapping (recipient backdrop) picker */
-.backdrops { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.backdrops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .bd {
-  border: 0; border-radius: 12px; padding: 16px 8px 10px; cursor: pointer; display: grid; justify-items: center; gap: 8px;
+  border: 0; border-radius: 12px; text-align: center; padding: 16px 8px 10px; cursor: pointer; display: grid; justify-items: center; gap: 8px;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); font-size: .8rem; font-weight: 600; min-width: 0;
 }
 .bd .mini { width: 36px; height: 28px; border-radius: 4px; position: relative; background: var(--b-acc); box-shadow: 0 4px 8px rgba(0, 0, 0, .2); }
@@ -186,20 +238,20 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .bd.any input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
 .bd.any:focus-within { outline: 3px solid var(--heather); outline-offset: 2px; }
 .sublbl { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 18px 0 8px; }
-.prints { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 10px; }
-.pr { border: 0; padding: 0 0 8px; background: transparent; cursor: pointer; display: grid; gap: 6px; font-size: .8rem; font-weight: 600; color: var(--ink); min-width: 0; }
+.prints { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pr { border: 0; padding: 0 0 8px; background: transparent; cursor: pointer; display: grid; gap: 6px; text-align: center; font-size: .8rem; font-weight: 600; color: var(--ink); min-width: 0; }
 .pr .paper { height: 52px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); background-size: auto; }
 .pr[aria-pressed="true"] .paper { box-shadow: 0 0 0 3px var(--panel), 0 0 0 5.5px var(--ink); }
 #recipient { background-color: var(--ground); color: var(--ink); min-height: 100vh; transition: background-color .4s; }
 
 /* share sheet */
-.sheet-back { position: fixed; inset: 0; background: rgba(20, 14, 26, .55); z-index: 20; display: grid; place-items: center;
+.sheet-back { position: fixed; inset: 0; background: rgba(20, 14, 26, .55); z-index: 20; display: grid; place-items: center; grid-template-columns: minmax(0, 520px); justify-content: center;
   padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-.sheet { background: var(--panel); border-radius: 22px; padding: 26px; width: min(520px, 100%); display: grid; gap: 14px; }
+.sheet { background: var(--panel); border-radius: 22px; padding: 26px; width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .sheet h3 { font-family: var(--display); font-size: 1.6rem; margin: 0; letter-spacing: -.02em; line-height: 1.1; }
 .sheet p { margin: 0; color: var(--ink-soft); }
 .linkbox { display: flex; gap: 8px; }
-.linkbox input { flex: 1; min-width: 0; border: 1.5px solid var(--line); background: var(--ground); border-radius: 10px; padding: 10px 12px; font-size: .85rem; }
+.linkbox input { flex: 1; width: 0; min-width: 0; border: 1.5px solid var(--line); background: var(--ground); border-radius: 10px; padding: 10px 12px; font-size: .85rem; }
 .sheet .cta-row { padding-top: 4px; }
 
 /* ===== recipient view ===== */
@@ -245,31 +297,119 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 
 footer { position: relative; z-index: 1; text-align: center; color: var(--ink-soft); font-size: .85rem; padding-block: 0 30px; }
 
+/* ---------- tablets and phones ---------- */
 @media (max-width: 860px) {
-  .bench { grid-template-columns: minmax(0, 1fr); }
-  .stage-col { position: static; }
-  .stage { aspect-ratio: 1 / .85; }
+  .bench { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  /* keep the sweater in view while choosing options */
+  .stage-col { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; padding-block: 8px; background: var(--ground); }
+  .stage-col .stage { aspect-ratio: auto; height: min(36vh, 320px); padding: 10px; }
+  .stage-col .hanger-note, .stage-col .label { display: none; }
+  /* while typing names or the note, let it scroll away so the keyboard has room */
+  .bench:has(#to:focus, #from:focus, #note:focus) .stage-col { position: static; }
   .reveal { grid-template-columns: minmax(0, 1fr); }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 12px 24px; }
+  .line-wrap { max-width: 560px; justify-self: center; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .basket { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reveal .stage { aspect-ratio: auto; height: min(56vh, 460px); }
+  .reveal-side { width: 100%; max-width: 560px; justify-self: center; }
+  .letter { transform: rotate(.6deg); }
+  .gift { min-height: 0; padding-block: 28px 48px; }
 }
-@media (max-width: 420px) { .two { grid-template-columns: 1fr; } .pattern-card { padding: 4px 16px 18px; } }
+@media (max-width: 560px) {
+  .top small { display: none; }
+  .wordmark { font-size: 1.3rem; }
+  .btn.small { padding: 8px 14px; }
+  .hero .hello { font-size: 1.7rem; }
+  .basket { gap: 10px; }
+  .knit-card { padding: 8px 8px 14px; border-radius: 18px; }
+  .knit-card .for { font-size: 1.2rem; }
+  .knit-card .btn { padding: 8px 12px; font-size: .85rem; }
+  .section { padding-block: 28px; }
+  .intro { padding-block: 8px 14px; }
+  .intro p { font-size: 1rem; }
+  .pattern-card { padding: 4px 16px 18px; border-radius: 18px; }
+  .two { grid-template-columns: 1fr; }
+  .swatches { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .sw { width: 100%; max-width: 40px; height: auto; aspect-ratio: 1; }
+  .editor { grid-template-columns: minmax(0, 1fr); }
+  .grid16 { max-width: 320px; }
+  .backdrops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .bd { grid-auto-flow: column; justify-content: start; justify-items: start; align-items: center; gap: 10px; padding: 10px 12px; text-align: left; }
+  .bd .mini { width: 28px; height: 22px; }
+  .bd.any > span:last-of-type { padding: 1px 6px; }
+  .pr { font-size: .72rem; }
+  .pr .paper { height: 44px; }
+  .linkbox input { font-size: 16px; }
+  .sheet { padding: 22px 18px; }
+  .sheet h3 { font-size: 1.35rem; }
+  .cta-row .btn { flex: 1 1 auto; justify-content: center; }
+  .letter { padding: 24px 20px 20px; }
+  .letter .msg { font-size: 1.45rem; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 
-<div id="maker">
+<div id="site">
   <div class="wrap">
     <header class="top">
-      <a class="wordmark" href="./" aria-label="Heather Day home">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c3 4 3 8 0 12-3-4-3-8 0-12z" fill="var(--heather)"/><path d="M16 15c4-2 8-1 11 2-4 2-8 1-11-2zM16 15c-4-2-8-1-11 2 4 2 8 1 11-2z" fill="var(--heather)" opacity=".7"/><path d="M16 15v14" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>
+      <a class="wordmark" href="#" aria-label="Heather Day home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c3 4 3 8 0 12-3-4-3-8 0-12z" style="fill:var(--heather)"/><path d="M16 15c4-2 8-1 11 2-4 2-8 1-11-2zM16 15c-4-2-8-1-11 2 4 2 8 1 11-2z" style="fill:var(--heather)" opacity=".7"/><path d="M16 15v14" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>
         Heather Day
       </a>
-      <small>Sweaters for the people you miss</small>
+      <nav><button class="btn small" type="button" id="navMake">Knit a sweater</button></nav>
     </header>
+  </div>
 
+  <div id="home">
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <p class="hello">Happy Heather Day</p>
+          <h1>Wrap someone far away in <em>something warm.</em></h1>
+          <p class="lede">Heather Day is the day we give each other sweaters. When the people you love live too far away to hand one over, knit them one here and send it with a note.</p>
+          <div class="ctas">
+            <button class="btn" type="button" data-go="make">Knit a sweater</button>
+            <button class="btn ghost" type="button" id="howBtn">How it works</button>
+          </div>
+        </div>
+        <div class="line-wrap" id="line" role="img" aria-label="Three hand-knitted sweaters hanging on a washing line"></div>
+      </section>
+    </div>
+    <div class="wrap"><div class="knit-band" aria-hidden="true"></div></div>
+
+    <section class="section wrap" id="how">
+      <h2 class="big">How it works</h2>
+      <p class="sub">Three steps, and no account needed.</p>
+      <ol class="steps">
+        <li><span class="num">1</span><h3>Knit it</h3><p>Choose the style and the yarn, then pick a picture for the front or draw your own, stitch by stitch.</p></li>
+        <li><span class="num">2</span><h3>Write a note</h3><p>Tell them why you picked it, or just that you miss them. It gets tucked in with the sweater.</p></li>
+        <li><span class="num">3</span><h3>Send the link</h3><p>Text it, email it, DM it. They unwrap the box, read your note, and can knit one back for you.</p></li>
+      </ol>
+    </section>
+
+    <section class="section wrap">
+      <h2 class="big">From the knitting basket</h2>
+      <p class="sub">Not sure where to start? Pick one of these and make it yours.</p>
+      <div class="basket" id="basket"></div>
+    </section>
+
+    <div class="wrap">
+      <section class="hug">
+        <p class="hand">someone out there is a little cold</p>
+        <h2>Send them a sweater this Heather Day.</h2>
+        <button class="btn" type="button" data-go="make">Start knitting</button>
+      </section>
+    </div>
+  </div>
+
+  <div id="maker" hidden>
+  <div class="wrap">
     <section class="intro">
-      <h1>Heather Day, <em>long distance.</em></h1>
-      <p>On Heather Day we give each other sweaters. If your person is too far away to hand one over, make it here: pick the style and yarn, design what goes on the front, write them a note, and send it as a link.</p>
+      <h1>Knit them <em>something warm.</em></h1>
+      <p>Work your way down the rows. Your sweater updates as you go, and nothing is sent until you wrap it up.</p>
     </section>
 
     <main class="bench">
@@ -290,7 +430,6 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
           <p class="hint">Main colour for the body, a second for the ribbing and pattern.</p>
           <div class="swatch-group"><div class="lbl">Main <b id="mainName"></b></div><div class="swatches" id="mainSw"></div></div>
           <div class="swatch-group"><div class="lbl">Accent <b id="accentName"></b></div><div class="swatches" id="accentSw"></div></div>
-          <div class="swatch-group" style="margin-top:14px"><div class="lbl">Fibre</div><div class="chips" id="fibres"></div></div>
         </div>
 
         <div class="step">
@@ -319,12 +458,9 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
         </div>
 
         <div class="step">
-          <h2><span class="row">Row 5</span> Lettering &amp; size</h2>
+          <h2><span class="row">Row 5</span> Lettering</h2>
           <p class="hint">Initials, a name or a short word, knitted in the design colour. Leave it blank for none.</p>
-          <div class="two">
-            <div class="field"><label for="mono">Chest text <span id="monoCount">0/10</span></label><input id="mono" maxlength="10" placeholder="e.g. XOXO" autocomplete="off"></div>
-            <div class="field"><label for="size">Their size</label><select id="size"></select></div>
-          </div>
+          <div class="field mono-field"><label for="mono">Chest text <span id="monoCount">0/10</span></label><input id="mono" maxlength="10" placeholder="e.g. XOXO" autocomplete="off"></div>
         </div>
 
         <div class="step">
@@ -352,6 +488,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
       </form>
     </main>
   </div>
+  </div>
   <footer>Heather Day · no distance too far for a sweater</footer>
 </div>
 
@@ -378,7 +515,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
           <span class="base"></span>
           <span class="ribbon-v"></span>
           <span class="lid"></span>
-          <svg class="bow" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 50 C 30 10, 0 20, 8 42 C 14 56, 44 54, 60 50 Z M60 50 C 90 10, 120 20, 112 42 C 106 56, 76 54, 60 50 Z" fill="var(--tag)"/><circle cx="60" cy="50" r="9" fill="var(--tag)" stroke="rgba(0,0,0,.12)"/></svg>
+          <svg class="bow" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 50 C 30 10, 0 20, 8 42 C 14 56, 44 54, 60 50 Z M60 50 C 90 10, 120 20, 112 42 C 106 56, 76 54, 60 50 Z" style="fill:var(--tag)"/><circle cx="60" cy="50" r="9" style="fill:var(--tag)" stroke="rgba(0,0,0,.12)"/></svg>
           <span class="tagline" id="boxTag"></span>
         </button>
         <span class="tap" id="tap">Tap the box to open it</span>
@@ -393,7 +530,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
               <div class="from" id="lFrom"></div>
             </div>
             <dl class="label" id="giftLabel"></dl>
-            <div><a class="btn" href="./" id="makeOne">Send one back</a></div>
+            <div><a class="btn" href="#make" id="makeOne">Send one back</a></div>
           </div>
         </div>
       </div>
@@ -413,8 +550,6 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
   ];
   const STYLES = [["crew", "Crew neck"], ["vneck", "V-neck"], ["turtle", "Turtleneck"], ["hoodie", "Hoodie"], ["cardigan", "Cardigan"]];
   const PATTERNS = [["plain", "Plain"], ["stripes", "Stripes"], ["breton", "Breton"], ["fairisle", "Fair Isle"], ["hearts", "Hearts"], ["snow", "Snowflakes"], ["argyle", "Argyle"], ["block", "Colour block"]];
-  const FIBRES = [["merino", "Merino wool"], ["lambs", "Lambswool"], ["cashmere", "Cashmere"], ["cotton", "Organic cotton"]];
-  const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
 
   // Front designs, drawn as 16×16 knitting charts (# = a stitch in the design colour)
   const MOTIFS = [
@@ -455,7 +590,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
 
   // Recipient backdrops: [id, name, [ground, ink, ink-soft, box/accent, accent-ink, stage]]; null = follows the viewer's light/dark theme
   const BACKDROPS = [
-    ["heather", "Heather mist", null],
+    ["heather", "Fireside", null],
     ["snow", "Snow day", ["#EEF2F6", "#1E2A36", "#5A6876", "#4F7CA8", "#FFFFFF", "#DFE6EE"]],
     ["sky", "Winter sky", ["#CFE2F1", "#1B2A3A", "#4F6275", "#2F5D8A", "#FFFFFF", "#BDD5E8"]],
     ["blush", "Blush", ["#F5DAD8", "#3A1F24", "#7A555A", "#B5485A", "#FFFFFF", "#EBC8C6"]],
@@ -545,7 +680,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
   const yarn = id => YARNS.find(y => y[0] === id) || YARNS[0];
   const pick = (list, id, fallback) => (list.some(x => (x[0] ?? x) === id) ? id : fallback);
 
-  const DEFAULT = { s: "crew", m: "bloom", a: "snow", d: "snow", p: "fairisle", g: "heart", px: "", bg: "heather", bc: "", wp: "none", f: "merino", z: "M", t: "", to: "", fr: "", n: "" };
+  const DEFAULT = { s: "crew", m: "bloom", a: "snow", d: "snow", p: "fairisle", g: "heart", px: "", bg: "heather", bc: "", wp: "none", t: "", to: "", fr: "", n: "" };
   let state = { ...DEFAULT };
 
   /* ---------- sweater drawing ---------- */
@@ -685,8 +820,6 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
       ["Style", STYLES.find(s => s[0] === st.s)[1]],
       ["Yarn", `${yarn(st.m)[1]} / ${yarn(st.a)[1]}`],
       ["Front", designName(st) + (st.t.trim() ? ` + "${st.t.trim()}"` : "")],
-      ["Fibre", `100% ${FIBRES.find(f => f[0] === st.f)[1]}`],
-      ["Size", st.z],
       ["Knit for", st.to.trim() || "Someone far away"],
       ["Care", "Hand wash cold · dry flat"]
     ];
@@ -715,12 +848,12 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
     return {
       s: pick(STYLES, o.s, DEFAULT.s), m: pick(YARNS, o.m, DEFAULT.m), a: pick(YARNS, o.a, DEFAULT.a), d: pick(YARNS, o.d, DEFAULT.d),
-      p: pick(PATTERNS, o.p, DEFAULT.p), f: pick(FIBRES, o.f, DEFAULT.f),
+      p: pick(PATTERNS, o.p, DEFAULT.p),
       bc: typeof o.bc === "string" && /^#[0-9a-f]{6}$/i.test(o.bc) ? o.bc.toLowerCase() : "",
       bg: o.bg === "custom" && /^#[0-9a-f]{6}$/i.test(o.bc || "") ? "custom" : pick(BACKDROPS, o.bg, "heather"),
       wp: pick(PRINTS, o.wp, "none"),
       g: o.g === "custom" || o.g === "none" ? o.g : pick(MOTIFS, o.g, "none"),
-      px: typeof o.px === "string" && /^[0-9a-f]{64}$/.test(o.px) ? o.px : "", z: SIZES.includes(o.z) ? o.z : "M",
+      px: typeof o.px === "string" && /^[0-9a-f]{64}$/.test(o.px) ? o.px : "",
       t: str(o.t, 10), to: str(o.to, 40), fr: str(o.fr, 40), n: str(o.n, 600)
     };
   }
@@ -750,11 +883,9 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
 
   chips($("#styles"), STYLES, "s");
   chips($("#patterns"), PATTERNS, "p");
-  chips($("#fibres"), FIBRES, "f");
   swatches($("#mainSw"), "m");
   swatches($("#accentSw"), "a");
   swatches($("#detailSw"), "d");
-  $("#size").innerHTML = SIZES.map(s => `<option>${s}</option>`).join("");
 
   /* front design picker */
   const miniSVG = bits => {
@@ -885,11 +1016,10 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
   bindText("#to", "to");
   bindText("#from", "fr");
   bindText("#note", "n", "#noteCount", 600);
-  $("#size").addEventListener("change", e => { state.z = e.target.value; render(false); });
 
   function syncPressed() {
     const set = (sel, val) => document.querySelectorAll(sel + " [data-id]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === val)));
-    set("#styles", state.s); set("#patterns", state.p); set("#fibres", state.f); set("#motifs", state.g); set("#backdrops", state.bg); set("#prints", state.wp);
+    set("#styles", state.s); set("#patterns", state.p); set("#motifs", state.g); set("#backdrops", state.bg); set("#prints", state.wp);
     syncWrapping();
     syncEditor();
     set("#mainSw", state.m); set("#accentSw", state.a); set("#detailSw", state.d);
@@ -898,7 +1028,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     $("#detailName").textContent = yarn(state.d)[1];
   }
   function syncFields() {
-    $("#mono").value = state.t; $("#to").value = state.to; $("#from").value = state.fr; $("#note").value = state.n; $("#size").value = state.z;
+    $("#mono").value = state.t; $("#to").value = state.to; $("#from").value = state.fr; $("#note").value = state.n;
     $("#monoCount").textContent = `${[...state.t].length}/10`;
     $("#noteCount").textContent = `${[...state.n].length}/600`;
   }
@@ -917,7 +1047,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     const r = a => a[Math.floor(Math.random() * a.length)];
     const m = r(YARNS)[0];
     let a = r(YARNS)[0]; while (a === m) a = r(YARNS)[0];
-    Object.assign(state, { s: r(STYLES)[0], m, a, d: a, p: r(PATTERNS)[0], f: r(FIBRES)[0], g: r(MOTIFS)[0] });
+    Object.assign(state, { s: r(STYLES)[0], m, a, d: a, p: r(PATTERNS)[0], g: r(MOTIFS)[0] });
     render();
   });
 
@@ -958,9 +1088,45 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
   });
   $("#backToEdit").addEventListener("click", showMaker);
 
+  /* ---------- homepage ---------- */
+  const PRESETS = [
+    ["cocoa", "Hot Cocoa", "for the one who's always cold", { s: "hoodie", m: "oat", a: "rust", d: "rust", p: "plain", g: "heart" }],
+    ["classic", "The Heather", "the classic, for anyone", { s: "crew", m: "bloom", a: "snow", d: "snow", p: "fairisle", g: "heart" }],
+    ["owl", "Night Owl", "for late-night phone calls", { s: "turtle", m: "midnight", a: "mustard", d: "mustard", p: "plain", g: "moon" }],
+    ["cabin", "The Cabin", "for the outdoorsy one", { s: "crew", m: "forest", a: "snow", d: "snow", p: "fairisle", g: "tree" }],
+    ["sunday", "Sunday Cardigan", "for slow mornings", { s: "cardigan", m: "blush", a: "cranberry", d: "cranberry", p: "breton", g: "flower" }],
+    ["snowday", "Snow Day", "for the one who loves winter", { s: "crew", m: "sky", a: "snow", d: "snow", p: "plain", g: "flake" }],
+    ["catperson", "Cat Person", "for exactly who you think", { s: "vneck", m: "charcoal", a: "blush", d: "blush", p: "plain", g: "cat" }]
+  ];
+  const presetState = p => ({ ...DEFAULT, ...p[3], t: "" });
+  (() => {
+    const spots = [[0, 6.9, 0], [33, 12, -1.8], [66, 6.9, -3.4]];
+    $("#line").innerHTML =
+      `<svg class="rope" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 38 Q300 122 610 38" style="fill:none;stroke:var(--ink-soft);stroke-width:2.5;stroke-linecap:round"/></svg>` +
+      PRESETS.slice(0, 3).map((p, i) => `<div class="hang" style="left:${spots[i][0]}%;top:${spots[i][1]}%;animation-delay:${spots[i][2]}s">${sweaterSVG(presetState(p))}<span class="peg l"></span><span class="peg r"></span></div>`).join("");
+    $("#basket").innerHTML = PRESETS.slice(3).map(p => `<article class="knit-card">
+        <div class="pic">${sweaterSVG(presetState(p))}</div>
+        <h3>${esc(p[1])}</h3><p class="for">${esc(p[2])}</p>
+        <button class="btn small" type="button" data-preset="${p[0]}">Start with this one</button>
+      </article>`).join("");
+    $("#basket").addEventListener("click", e => {
+      const b = e.target.closest("[data-preset]"); if (!b) return;
+      const p = PRESETS.find(x => x[0] === b.dataset.preset);
+      Object.assign(state, p[3], { px: "" });
+      syncFields(); goMake();
+    });
+    document.querySelectorAll('[data-go="make"]').forEach(b => b.addEventListener("click", goMake));
+    $("#navMake").addEventListener("click", goMake);
+    $("#howBtn").addEventListener("click", () => $("#how").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  })();
+  function goMake() {
+    if (location.hash === "#make") { showMaker(); window.scrollTo(0, 0); }
+    else location.hash = "make";
+  }
+
   /* ---------- recipient view ---------- */
   function showGift(g, isPreview) {
-    $("#maker").hidden = true;
+    $("#site").hidden = true;
     $("#recipient").hidden = false;
     $("#previewBanner").hidden = !isPreview;
     applyBackdrop(g);
@@ -989,18 +1155,21 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     $("#makeOne").onclick = e => {
       if (isPreview) { e.preventDefault(); showMaker(); return; }
       e.preventDefault();
-      history.replaceState(null, "", location.href.split("#")[0]);
+      history.replaceState(null, "", "#make");
       // start a sweater going back the other way
-      state = { ...DEFAULT, to: g.fr.trim(), fr: g.to.trim() }; syncFields(); showMaker();
+      state = { ...DEFAULT, to: g.fr.trim(), fr: g.to.trim() }; syncFields(); showMaker(); window.scrollTo(0, 0);
     };
   }
-  function showMaker() {
+  function showSite(page) {
     $("#recipient").hidden = true;
-    $("#maker").hidden = false;
+    $("#site").hidden = false;
+    $("#home").hidden = page !== "home";
+    $("#maker").hidden = page !== "make";
+    $("#navMake").hidden = page === "make";
     applyBackdrop(null);
-    document.title = "Heather Day";
-    render();
   }
+  function showHome() { showSite("home"); document.title = "Heather Day"; }
+  function showMaker() { showSite("make"); document.title = "Knit a sweater · Heather Day"; render(); }
 
   /* ---------- boot ---------- */
   function route() {
@@ -1009,7 +1178,8 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
       const g = decode(m[1]);
       if (g) { showGift(g, false); return; }
     }
-    showMaker();
+    if (location.hash === "#make") showMaker(); else showHome();
+    window.scrollTo(0, 0);
   }
   loadDraft();
   syncFields();
