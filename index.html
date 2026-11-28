@@ -31,6 +31,9 @@
   --heather-ink: #FFFFFF;
   --tag: #FFFDF8;
   --honey: #C98F3C;       /* wooden pegs, lamplight */
+  --todo-bg: #F6E3C2; --todo-fg: #7A4E12;   /* still to send */
+  --sent-bg: #DCEAD7; --sent-fg: #2F5D3A;   /* sent */
+  --danger: #B3261E;
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --body: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
   --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
@@ -40,12 +43,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --ground: #221A1E; --panel: #2C2328; --stage: #352A30; --ink: #F4EAE3; --ink-soft: #BCA9A6;
-    --line: #46373E; --heather: #CFA2D6; --heather-ink: #221A1E; --tag: #F6EFE4; --honey: #E0B15E; color-scheme: dark;
+    --line: #46373E; --heather: #CFA2D6; --heather-ink: #221A1E; --tag: #F6EFE4; --honey: #E0B15E;
+    --todo-bg: #4A3820; --todo-fg: #F1CE8E; --sent-bg: #24392B; --sent-fg: #A9D8B2; --danger: #FF8A80; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --ground: #221A1E; --panel: #2C2328; --stage: #352A30; --ink: #F4EAE3; --ink-soft: #BCA9A6;
-  --line: #46373E; --heather: #CFA2D6; --heather-ink: #221A1E; --tag: #F6EFE4; --honey: #E0B15E; color-scheme: dark;
+  --line: #46373E; --heather: #CFA2D6; --heather-ink: #221A1E; --tag: #F6EFE4; --honey: #E0B15E;
+    --todo-bg: #4A3820; --todo-fg: #F1CE8E; --sent-bg: #24392B; --sent-fg: #A9D8B2; --danger: #FF8A80; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -156,7 +161,70 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .err { color: #FFB4AB; } }
 
 /* header nav */
-.top nav { display: flex; gap: 10px; align-items: center; }
+.top nav { display: flex; gap: 8px; align-items: center; }
+.btn.ghost.small { padding: 8px 16px; }
+.top nav .btn { white-space: nowrap; }
+.count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--heather); color: var(--heather-ink); font-size: .75rem; font-variant-numeric: tabular-nums; }
+
+/* account */
+.ico { width: 18px; height: 18px; flex: none; }
+#navList, #navAccount { display: inline-flex; align-items: center; gap: 6px; }
+.avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--heather); color: var(--heather-ink); display: inline-grid; place-items: center; font-size: .78rem; font-weight: 700; text-transform: uppercase; }
+.btn.google { background: var(--tag); color: #2F2230; border: 1.5px solid var(--line); justify-content: center; width: 100%; }
+.or { display: flex; align-items: center; gap: 10px; color: var(--ink-soft); font-size: .85rem; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+#acctForm { display: grid; gap: 12px; }
+#acctForm .field { margin: 0; }
+#acctForm .btn { justify-content: center; }
+.ok { color: var(--sent-fg); background: var(--sent-bg); border-radius: 10px; padding: 8px 12px; font-size: .92rem; margin: 0; }
+.linkish.danger { color: var(--danger); }
+.linkish.danger.confirm { background: var(--danger); color: var(--panel); text-decoration: none; border-radius: 999px; padding: 3px 10px; }
+.acct-hint { margin: 0; font-size: .9rem; color: var(--ink-soft); }
+.acct-hint .linkish { margin: 0; }
+.storage-note .linkish { margin: 0; font-size: inherit; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 40;
+  background: var(--ink); color: var(--ground); padding: 10px 18px; border-radius: 999px; font-size: .92rem; max-width: calc(100% - 32px); text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, .2); }
+.sheet-back .sheet { max-height: calc(100vh - 32px); overflow-y: auto; }
+
+/* editing banner in the designer */
+.editing { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; background: var(--todo-bg); color: var(--todo-fg); border-radius: 14px; padding: 10px 16px; margin: 0 0 18px; font-size: .95rem; }
+.editing .linkish { margin: 0; color: inherit; }
+
+/* share sheet extras */
+.check { display: flex; gap: 10px; align-items: center; font-weight: 500; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--heather); }
+.sheet-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.sheet-links .linkish { margin: 0; }
+
+/* ===== my sweaters list ===== */
+.list-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.sent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.sent-card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 12px; display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: start; }
+.sent-card .pic { background: var(--stage); border-radius: 14px; aspect-ratio: 1; padding: 6px; display: grid; place-items: center; }
+.sent-card .pic svg { width: 100%; height: 100%; }
+.sent-card .body { display: grid; gap: 4px; min-width: 0; }
+.sent-card .who { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.sent-card h3 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; margin: 0; overflow-wrap: anywhere; }
+.status { font-size: .74rem; font-weight: 600; letter-spacing: .03em; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.status.todo { background: var(--todo-bg); color: var(--todo-fg); }
+.status.sent { background: var(--sent-bg); color: var(--sent-fg); }
+.sent-card .desc { margin: 0; color: var(--ink-soft); font-size: .88rem; }
+.sent-card .note-ex { margin: 2px 0; font-family: var(--hand); font-size: 1.3rem; line-height: 1.15; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sent-card .when { margin: 0; color: var(--ink-soft); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.sent-card .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.act { border: 1.5px solid var(--line); background: transparent; border-radius: 999px; padding: 5px 12px; font-size: .84rem; font-weight: 500; cursor: pointer; }
+.act:hover { border-color: var(--ink-soft); }
+.act.primary { background: var(--heather); border-color: var(--heather); color: var(--heather-ink); }
+.more { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; }
+.mini { background: none; border: 0; padding: 3px 0; color: var(--ink-soft); font-size: .85rem; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.mini:hover { color: var(--ink); text-decoration-color: currentColor; }
+.mini.danger { color: var(--danger); }
+.mini.confirm { background: var(--danger); color: var(--panel); padding: 3px 10px; border-radius: 999px; text-decoration: none; }
+.empty { background: var(--panel); border: 1.5px dashed var(--line); border-radius: 22px; padding: 40px 20px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.empty p { margin: 0; color: var(--ink-soft); max-width: 28rem; }
+.empty .hand { font-family: var(--hand); font-size: 1.8rem; color: var(--ink); }
+.storage-note { color: var(--ink-soft); font-size: .85rem; margin: 22px 0 40px; max-width: 40rem; }
 .btn.small { padding: 9px 18px; font-size: .92rem; }
 
 /* knitted divider: two rows of stitches */
@@ -326,6 +394,11 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
   .knit-card .for { font-size: 1.2rem; }
   .knit-card .btn { padding: 8px 12px; font-size: .85rem; }
   .section { padding-block: 28px; }
+  .sent-card { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; }
+  .top nav .btn.small { padding: 8px 12px; }
+  #navList:not([hidden]) + #navMake { display: none; }
+  #navAccount { padding: 6px; }
+  #navAccount .acct-lbl { display: none; }
   .intro { padding-block: 8px 14px; }
   .intro p { font-size: 1rem; }
   .pattern-card { padding: 4px 16px 18px; border-radius: 18px; }
@@ -347,6 +420,10 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
   .letter { padding: 24px 20px 20px; }
   .letter .msg { font-size: 1.45rem; }
 }
+@media (max-width: 360px) {
+  #navList .my, #navList .lbl { display: none; }
+  .wordmark { font-size: 1.2rem; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -359,7 +436,11 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c3 4 3 8 0 12-3-4-3-8 0-12z" style="fill:var(--heather)"/><path d="M16 15c4-2 8-1 11 2-4 2-8 1-11-2zM16 15c-4-2-8-1-11 2 4 2 8 1 11-2z" style="fill:var(--heather)" opacity=".7"/><path d="M16 15v14" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>
         Heather Day
       </a>
-      <nav><button class="btn small" type="button" id="navMake">Knit a sweater</button></nav>
+      <nav>
+        <button class="btn ghost small" type="button" id="navAccount" hidden aria-label="Sign in"></button>
+        <button class="btn ghost small" type="button" id="navList" hidden aria-label="My sweaters"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 6l2 6 2-1v10h10V11l2 1 2-6-5-3c-.8 1.4-2.3 2-4 2s-3.2-.6-4-2z" style="fill:currentColor"/></svg><span class="lbl"><span class="my">My </span>sweaters</span> <span class="count" id="navCount">0</span></button>
+        <button class="btn small" type="button" id="navMake">Knit a sweater</button>
+      </nav>
     </header>
   </div>
 
@@ -411,6 +492,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
       <h1>Knit them <em>something warm.</em></h1>
       <p>Work your way down the rows. Your sweater updates as you go, and nothing is sent until you wrap it up.</p>
     </section>
+    <div class="editing" id="editing" hidden><span id="editingText"></span><button type="button" class="linkish" id="startNew">Start a new sweater instead</button></div>
 
     <main class="bench">
       <div class="stage-col">
@@ -489,6 +571,24 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     </main>
   </div>
   </div>
+  <div id="list" hidden>
+    <div class="wrap">
+      <section class="intro">
+        <h1>Your <em>sweater list.</em></h1>
+        <p id="listSummary"></p>
+      </section>
+      <div class="list-tools">
+        <div class="chips" id="listFilter" role="group" aria-label="Show sweaters">
+          <button type="button" class="chip" data-f="all">All</button>
+          <button type="button" class="chip" data-f="todo">Still to send</button>
+          <button type="button" class="chip" data-f="sent">Sent</button>
+        </div>
+        <button class="btn small" type="button" data-go="new">Knit another sweater</button>
+      </div>
+      <div class="sent-grid" id="sentGrid"></div>
+      <p class="storage-note" id="storageNote"></p>
+    </div>
+  </div>
   <footer>Heather Day · no distance too far for a sweater</footer>
 </div>
 
@@ -497,12 +597,58 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     <h3 id="sheetTitle">It's wrapped.</h3>
     <p id="sheetText">Send this link to them. When they open it, they'll unwrap the sweater and read your note.</p>
     <div class="linkbox"><input id="link" readonly aria-label="Gift link"><button class="btn" type="button" id="copy">Copy</button></div>
+    <label class="check"><input type="checkbox" id="markSent"> <span id="markSentLabel">I've sent it</span></label>
+    <p class="acct-hint" id="acctHint" hidden>Want this list on your other devices too? <button type="button" class="linkish" data-acct="create">Create a free account</button></p>
     <div class="cta-row">
+      <button class="btn" type="button" id="another">Knit one for someone else</button>
       <button class="btn ghost" type="button" id="preview">See what they'll see</button>
-      <button class="btn ghost" type="button" id="closeSheet">Keep editing</button>
+    </div>
+    <div class="sheet-links">
+      <button type="button" class="linkish" id="toList">See all my sweaters</button>
+      <button type="button" class="linkish" id="closeSheet">Keep editing</button>
     </div>
   </div>
 </div>
+
+<div class="sheet-back" id="acct" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="acctTitle">
+    <div id="acctOut" style="display:grid;gap:14px">
+      <h3 id="acctTitle">Keep your sweaters safe</h3>
+      <p id="acctIntro"></p>
+      <button class="btn google" type="button" id="gBtn"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+      <div class="or" id="orLine">or use your email</div>
+      <form id="acctForm" novalidate>
+        <div class="field" id="nameField"><label for="acctName">Your name</label><input id="acctName" maxlength="40" autocomplete="name" placeholder="Shown as who the sweater is from"></div>
+        <div class="field"><label for="acctEmail">Email</label><input id="acctEmail" type="email" autocomplete="email" inputmode="email"></div>
+        <div class="field" id="passField"><label for="acctPass">Password <span id="passHint">at least 6 characters</span></label><input id="acctPass" type="password" autocomplete="new-password"></div>
+        <p class="err" id="acctErr" hidden></p>
+        <p class="ok" id="acctOk" hidden></p>
+        <button class="btn" type="submit" id="acctSubmit">Create account</button>
+      </form>
+      <div class="sheet-links">
+        <button type="button" class="linkish" id="acctSwap">I already have an account</button>
+        <button type="button" class="linkish" id="acctForgot" hidden>Forgot your password?</button>
+        <button type="button" class="linkish" data-close="acct">Not now</button>
+      </div>
+    </div>
+    <div id="acctIn" hidden style="display:grid;gap:14px">
+      <h3>Your account</h3>
+      <p id="acctWho"></p>
+      <p style="margin:0;color:var(--ink-soft)">Your sweater list is saved to your account, so it shows up on any device where you sign in.</p>
+      <div class="cta-row" style="padding-top:0">
+        <button class="btn" type="button" id="acctList">See my sweaters</button>
+        <button class="btn ghost" type="button" id="signOut">Sign out</button>
+      </div>
+      <p class="err" id="delErr" hidden></p>
+      <div class="sheet-links">
+        <button type="button" class="linkish danger" id="delAcct">Delete my account</button>
+        <button type="button" class="linkish" data-close="acct">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <div id="recipient" hidden>
   <div class="preview-banner" id="previewBanner" hidden>This is a preview of what they'll see. <button type="button" id="backToEdit">Back to editing</button></div>
@@ -1035,13 +1181,63 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
 
   function render() {
     syncPressed();
+    syncEditing();
     $("#stage").innerHTML = sweaterSVG(state) + `<span class="hanger-note">${esc(describe(state))}</span>`;
     $("#label").innerHTML = labelHTML(state);
     saveDraft();
   }
 
-  function saveDraft() { try { localStorage.setItem("hd-draft", JSON.stringify(state)); } catch (e) {} }
-  function loadDraft() { try { const d = sanitize(JSON.parse(localStorage.getItem("hd-draft"))); if (d) state = d; } catch (e) {} }
+  function saveDraft() { try { localStorage.setItem("hd-draft", JSON.stringify(state)); localStorage.setItem("hd-editing", editingId || ""); } catch (e) {} }
+  function loadDraft() {
+    try { const d = sanitize(JSON.parse(localStorage.getItem("hd-draft"))); if (d) state = d; } catch (e) {}
+    try { editingId = localStorage.getItem("hd-editing") || null; } catch (e) {}
+  }
+
+  /* ---------- the sweater list (saved in this browser) ---------- */
+  let editingId = null;
+  let sent = [];
+  const cleanEntry = (id, x) => ({ id: String(id || ""), at: +x.at || Date.now(), sentAt: x.sentAt ? +x.sentAt : null, g: sanitize(x.g) });
+  // guest list: kept in this browser only
+  function readGuest() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("hd-sent") || "[]");
+      return Array.isArray(raw) ? raw.map(x => cleanEntry(x.id, x)).filter(x => x.id && x.g) : [];
+    } catch (e) { return []; }
+  }
+  function writeGuest() { try { localStorage.setItem("hd-sent", JSON.stringify(sent)); } catch (e) {} }
+  function loadSent() { sent = readGuest(); }
+  // save one sweater: to the account when signed in, otherwise to this browser
+  function putSweater(x) {
+    if (user) userCol().doc(x.id).set({ at: x.at, sentAt: x.sentAt || null, g: x.g }).catch(cloudError);
+    else writeGuest();
+    updateNav();
+  }
+  function dropSweater(id) {
+    if (user) userCol().doc(id).delete().catch(cloudError);
+    else writeGuest();
+    updateNav();
+  }
+  const findSent = id => sent.find(x => x.id === id);
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const linkFor = g => location.href.split("#")[0] + "#gift=" + encode(g);
+  const sameDesign = (a, b) => encode(a) === encode(b);
+  const fmtDate = t => new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  function updateNav() {
+    $("#navCount").textContent = sent.length;
+    $("#navList").hidden = sent.length === 0 || !$("#list").hidden;
+  }
+  // start a fresh sweater; keeps the sender's name so they don't retype it
+  function newSweater(base) {
+    state = { ...DEFAULT, ...(base || {}), fr: state.fr };
+    editingId = null;
+    syncFields(); saveDraft();
+  }
+  function syncEditing() {
+    const e = editingId && findSent(editingId);
+    if (!e) { editingId = null; $("#editing").hidden = true; return; }
+    $("#editing").hidden = false;
+    $("#editingText").textContent = `You're editing the sweater for ${e.g.to.trim() || "someone"}. Wrap it again to get an updated link.`;
+  }
 
   $("#surprise").addEventListener("click", () => {
     const r = a => a[Math.floor(Math.random() * a.length)];
@@ -1065,9 +1261,30 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
       return;
     }
     err.hidden = true;
-    $("#link").value = giftLink();
-    $("#sheetTitle").textContent = `It's wrapped for ${state.to.trim()}.`;
-    $("#sheetText").textContent = `Send this link to ${state.to.trim()} however you usually talk: text, email, DMs. When they open it, they'll unwrap their Heather Day sweater and read your note.`;
+    const who = state.to.trim();
+    let entry = editingId && findSent(editingId);
+    // a different name means a sweater for a new person, not an edit
+    if (entry && entry.g.to.trim().toLowerCase() !== who.toLowerCase()) { entry = null; editingId = null; }
+    let changedAfterSending = false;
+    if (entry) {
+      if (!sameDesign(entry.g, state)) {
+        changedAfterSending = !!entry.sentAt;
+        entry.g = { ...state }; entry.at = Date.now(); entry.sentAt = null;
+      }
+    } else {
+      entry = { id: newId(), at: Date.now(), sentAt: null, g: { ...state } };
+      sent.unshift(entry);
+      editingId = entry.id;
+    }
+    putSweater(entry); saveDraft();
+    $("#link").value = linkFor(entry.g);
+    $("#acctHint").hidden = !(cloudReady && !user);
+    $("#sheetTitle").textContent = `It's wrapped for ${who}.`;
+    $("#sheetText").textContent = changedAfterSending
+      ? `This is a new link with your changes. The link you sent before still shows the old version, so send ${who} this one instead.`
+      : `Send this link to ${who} however you usually talk: text, email, DMs. When they open it, they'll unwrap their Heather Day sweater and read your note. It's saved in your sweater list too.`;
+    $("#markSent").checked = !!entry.sentAt;
+    $("#markSentLabel").textContent = `I've sent it to ${who}`;
     $("#copy").textContent = "Copy";
     $("#sheet").hidden = false;
     $("#copy").focus();
@@ -1079,14 +1296,29 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     catch (e) { input.focus(); input.select(); $("#copy").textContent = "Press Ctrl/⌘ C"; }
   });
   $("#closeSheet").addEventListener("click", () => { $("#sheet").hidden = true; });
+  $("#markSent").addEventListener("change", e => {
+    const entry = editingId && findSent(editingId); if (!entry) return;
+    entry.sentAt = e.target.checked ? Date.now() : null; putSweater(entry);
+  });
+  // same design, next person
+  $("#another").addEventListener("click", () => {
+    $("#sheet").hidden = true;
+    newSweater({ ...state, to: "", n: "" });
+    render(); window.scrollTo(0, 0);
+    $("#to").focus({ preventScroll: true });
+  });
+  $("#toList").addEventListener("click", () => { $("#sheet").hidden = true; location.hash = "list"; });
+  $("#startNew").addEventListener("click", () => { newSweater(); render(); });
   $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") $("#sheet").hidden = true; });
   document.addEventListener("keydown", e => { if (e.key === "Escape") $("#sheet").hidden = true; });
 
+  let previewFrom = "make";
   $("#preview").addEventListener("click", () => {
     $("#sheet").hidden = true;
+    previewFrom = "make";
     showGift({ ...state }, true);
   });
-  $("#backToEdit").addEventListener("click", showMaker);
+  $("#backToEdit").addEventListener("click", () => (previewFrom === "list" ? showList() : showMaker()));
 
   /* ---------- homepage ---------- */
   const PRESETS = [
@@ -1112,8 +1344,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     $("#basket").addEventListener("click", e => {
       const b = e.target.closest("[data-preset]"); if (!b) return;
       const p = PRESETS.find(x => x[0] === b.dataset.preset);
-      Object.assign(state, p[3], { px: "" });
-      syncFields(); goMake();
+      newSweater(p[3]); goMake();
     });
     document.querySelectorAll('[data-go="make"]').forEach(b => b.addEventListener("click", goMake));
     $("#navMake").addEventListener("click", goMake);
@@ -1129,6 +1360,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     $("#site").hidden = true;
     $("#recipient").hidden = false;
     $("#previewBanner").hidden = !isPreview;
+    $("#backToEdit").textContent = previewFrom === "list" ? "Back to your list" : "Back to editing";
     applyBackdrop(g);
     const gift = $("#gift");
     gift.classList.remove("opened");
@@ -1153,11 +1385,11 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
       setTimeout(() => { $("#box").hidden = true; $("#tap").hidden = true; $("#reveal").hidden = false; }, delay);
     };
     $("#makeOne").onclick = e => {
-      if (isPreview) { e.preventDefault(); showMaker(); return; }
+      if (isPreview) { e.preventDefault(); previewFrom === "list" ? showList() : showMaker(); return; }
       e.preventDefault();
       history.replaceState(null, "", "#make");
       // start a sweater going back the other way
-      state = { ...DEFAULT, to: g.fr.trim(), fr: g.to.trim() }; syncFields(); showMaker(); window.scrollTo(0, 0);
+      state = { ...DEFAULT, to: g.fr.trim(), fr: g.to.trim() }; editingId = null; syncFields(); showMaker(); window.scrollTo(0, 0);
     };
   }
   function showSite(page) {
@@ -1165,11 +1397,294 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     $("#site").hidden = false;
     $("#home").hidden = page !== "home";
     $("#maker").hidden = page !== "make";
+    $("#list").hidden = page !== "list";
     $("#navMake").hidden = page === "make";
     applyBackdrop(null);
+    updateNav();
   }
   function showHome() { showSite("home"); document.title = "Heather Day"; }
-  function showMaker() { showSite("make"); document.title = "Knit a sweater · Heather Day"; render(); }
+  function showMaker() { showSite("make"); document.title = "Knit a sweater · Heather Day"; syncEditing(); render(); }
+
+  let listFilter = "all";
+  function showList() { showSite("list"); document.title = "My sweaters · Heather Day"; renderList(); }
+  function renderList() {
+    const todo = sent.filter(x => !x.sentAt).length, done = sent.length - todo;
+    const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    $("#listSummary").textContent = sent.length
+      ? `${plural(sent.length, "sweater")} knitted. ${done} sent, ${todo} still to send.`
+      : "Every sweater you wrap is saved here, so you can keep track of who you're sending them to.";
+    $("#listFilter").hidden = sent.length === 0;
+    $("#storageNote").innerHTML = user
+      ? `Saved to your account (${esc(user.email || user.displayName || "signed in")}). Sign in on any device to see this list.`
+      : cloudReady
+        ? `This list is saved in this browser only, so clearing your browsing data will erase it. <button type="button" class="linkish" data-acct="create">Create a free account</button> to keep it safe and see it on all your devices. Links you've already sent keep working either way.`
+        : `Your list is saved in this browser on this device. It won't show up on your other devices, and clearing your browsing data will erase it. The links you've already sent keep working either way.`;
+    const counts = { all: sent.length, todo, sent: done };
+    document.querySelectorAll("#listFilter [data-f]").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.f === listFilter));
+      b.textContent = `${{ all: "All", todo: "Still to send", sent: "Sent" }[b.dataset.f]} (${counts[b.dataset.f]})`;
+    });
+    const items = sent.filter(x => listFilter === "all" || (listFilter === "sent" ? x.sentAt : !x.sentAt));
+    if (!sent.length) {
+      $("#sentGrid").innerHTML = `<div class="empty"><span class="hand">Nothing on the needles yet</span><p>Knit your first sweater and it'll show up here with its link, so you can send it whenever you're ready.</p><button class="btn" type="button" data-go="new">Knit a sweater</button></div>`;
+      return;
+    }
+    if (!items.length) {
+      $("#sentGrid").innerHTML = `<div class="empty"><p>${listFilter === "sent" ? "You haven't marked any as sent yet." : "Everything's been sent. Nice work."}</p></div>`;
+      return;
+    }
+    $("#sentGrid").innerHTML = items.map(x => {
+      const g = x.g, who = g.to.trim() || "Someone";
+      const note = g.n.trim();
+      return `<article class="sent-card" data-id="${esc(x.id)}">
+        <div class="pic">${sweaterSVG(g)}</div>
+        <div class="body">
+          <div class="who"><h3>For ${esc(who)}</h3><span class="status ${x.sentAt ? "sent" : "todo"}">${x.sentAt ? "Sent " + fmtDate(x.sentAt) : "Not sent yet"}</span></div>
+          <p class="desc">${esc(describe(g))}</p>
+          ${note ? `<p class="note-ex">${esc(note)}</p>` : ""}
+          <p class="when">Wrapped ${fmtDate(x.at)}</p>
+          <div class="actions">
+            <button type="button" class="act primary" data-act="copy">Copy link</button>
+            <button type="button" class="act" data-act="toggle">${x.sentAt ? "Mark as not sent" : "Mark as sent"}</button>
+          </div>
+          <div class="more">
+            <button type="button" class="mini" data-act="preview">Preview</button>
+            <button type="button" class="mini" data-act="edit">Edit</button>
+            <button type="button" class="mini" data-act="again">Same design for someone else</button>
+            <button type="button" class="mini danger" data-act="delete">Delete</button>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+  }
+  $("#listFilter").addEventListener("click", e => {
+    const b = e.target.closest("[data-f]"); if (!b) return;
+    listFilter = b.dataset.f; renderList();
+  });
+  $("#list").addEventListener("click", async e => {
+    if (e.target.closest('[data-go="new"]')) { newSweater(); goMake(); return; }
+    const btn = e.target.closest("[data-act]"); if (!btn) return;
+    const card = btn.closest("[data-id]"); const x = card && findSent(card.dataset.id); if (!x) return;
+    const act = btn.dataset.act;
+    if (act === "copy") {
+      const link = linkFor(x.g);
+      try { await navigator.clipboard.writeText(link); btn.textContent = "Copied"; }
+      catch (err) { window.prompt ? window.prompt("Copy this link:", link) : null; }
+      setTimeout(() => { btn.textContent = "Copy link"; }, 1800);
+    } else if (act === "toggle") {
+      x.sentAt = x.sentAt ? null : Date.now(); putSweater(x); renderList();
+    } else if (act === "preview") {
+      previewFrom = "list"; showGift({ ...x.g }, true);
+    } else if (act === "edit") {
+      state = { ...x.g }; editingId = x.id; syncFields(); saveDraft(); goMake();
+    } else if (act === "again") {
+      state = { ...x.g, to: "", n: "" }; editingId = null; syncFields(); saveDraft(); goMake();
+    } else if (act === "delete") {
+      if (!btn.classList.contains("confirm")) {
+        btn.classList.add("confirm"); btn.textContent = "Tap again to delete";
+        setTimeout(() => { if (btn.isConnected) { btn.classList.remove("confirm"); btn.textContent = "Delete"; } }, 3500);
+        return;
+      }
+      sent = sent.filter(y => y !== x);
+      if (editingId === x.id) editingId = null;
+      dropSweater(x.id); saveDraft(); renderList();
+    }
+  });
+  $("#navList").addEventListener("click", () => { location.hash = "list"; });
+
+  /* ---------- accounts (optional, via Firebase) ----------
+     Paste your Firebase web app config between the braces to turn accounts on.
+     Leave it as null and the site works exactly the same, with no sign-in. */
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyBrBgf6uqg8OboP7r807CBFCOzi4vAlX4g",
+    authDomain: "heather-day-9b77c.firebaseapp.com",
+    projectId: "heather-day-9b77c",
+    storageBucket: "heather-day-9b77c.firebasestorage.app",
+    messagingSenderId: "682503669382",
+    appId: "1:682503669382:web:48e45ffdb07dcc780bf307"
+  };
+  const FIREBASE_VERSION = "10.12.2";
+  let cloudReady = false, user = null, unsubscribe = null, fbAuth = null, fbDb = null;
+  const userCol = () => fbDb.collection("users").doc(user.uid).collection("sweaters");
+
+  function toast(msg) {
+    const t = $("#toast"); t.textContent = msg; t.hidden = false;
+    clearTimeout(toast.timer); toast.timer = setTimeout(() => { t.hidden = true; }, 3600);
+  }
+  function cloudError(e) { console.warn(e); toast("Couldn't save to your account. Check your connection and try again."); }
+  function loadScript(src) {
+    return new Promise((ok, fail) => { const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = fail; document.head.appendChild(el); });
+  }
+  async function initCloud() {
+    if (!FIREBASE_CONFIG) return;
+    try {
+      for (const part of ["app", "auth", "firestore"]) await loadScript(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-${part}-compat.js`);
+      firebase.initializeApp(FIREBASE_CONFIG);
+      fbAuth = firebase.auth(); fbDb = firebase.firestore();
+      cloudReady = true;
+      updateAccountUI();
+      fbAuth.getRedirectResult().catch(e => showAcctError(e));
+      fbAuth.onAuthStateChanged(onUser);
+    } catch (e) { console.warn("Accounts are unavailable right now", e); }
+  }
+  async function onUser(u) {
+    if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+    user = u || null;
+    if (user) {
+      // move sweaters made before signing in into the account
+      const guest = readGuest();
+      if (guest.length) {
+        try {
+          const batch = fbDb.batch();
+          guest.forEach(x => batch.set(userCol().doc(x.id), { at: x.at, sentAt: x.sentAt || null, g: x.g }, { merge: true }));
+          await batch.commit();
+          try { localStorage.removeItem("hd-sent"); } catch (e) {}
+        } catch (e) { cloudError(e); }
+      }
+      if (!state.fr.trim() && user.displayName) { state.fr = user.displayName.slice(0, 40); syncFields(); saveDraft(); }
+      unsubscribe = userCol().onSnapshot(snap => {
+        sent = snap.docs.map(d => cleanEntry(d.id, d.data())).filter(x => x.g).sort((a, b) => b.at - a.at);
+        listChanged();
+      }, e => cloudError(e));
+    } else {
+      sent = readGuest();
+      listChanged();
+    }
+    updateAccountUI();
+  }
+  function listChanged() {
+    updateNav();
+    if (!$("#list").hidden) renderList();
+    if (!$("#maker").hidden) syncEditing();
+  }
+  function updateAccountUI() {
+    const b = $("#navAccount");
+    b.hidden = !cloudReady;
+    if (!cloudReady) return;
+    if (user) {
+      const name = user.displayName || user.email || "?";
+      b.innerHTML = `<span class="avatar">${esc([...name][0])}</span><span class="acct-lbl">Account</span>`;
+      b.setAttribute("aria-label", "Your account");
+    } else {
+      b.innerHTML = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" style="fill:currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" style="fill:currentColor"/></svg><span class="acct-lbl">Sign in</span>`;
+      b.setAttribute("aria-label", "Sign in or create an account");
+    }
+    if (!$("#acct").hidden) paintAccount();
+    if (!$("#list").hidden) renderList();
+  }
+
+  let acctMode = "create";
+  function openAccount(mode) {
+    if (!cloudReady) return;
+    acctMode = mode || "create";
+    $("#sheet").hidden = true;
+    paintAccount();
+    $("#acct").hidden = false;
+    (user ? $("#acctList") : $("#gBtn")).focus();
+  }
+  function paintAccount() {
+    $("#acctOut").hidden = !!user; $("#acctIn").hidden = !user;
+    $("#acctErr").hidden = true; $("#acctOk").hidden = true; $("#delErr").hidden = true;
+    const del = $("#delAcct"); del.classList.remove("confirm"); del.textContent = "Delete my account";
+    if (user) { $("#acctWho").textContent = `You're signed in as ${user.email || user.displayName}.`; return; }
+    const m = acctMode;
+    $("#acctTitle").textContent = m === "create" ? "Keep your sweaters safe" : m === "signin" ? "Welcome back" : "Reset your password";
+    $("#acctIntro").textContent = m === "create"
+      ? "A free account saves your sweater list so you can see it on any device. You can always keep knitting without one."
+      : m === "signin" ? "Sign in to see your sweater list on this device." : "Enter your email and we'll send you a link to choose a new password.";
+    $("#nameField").hidden = m !== "create";
+    $("#passField").hidden = m === "reset";
+    $("#gBtn").hidden = m === "reset"; $("#orLine").hidden = m === "reset";
+    $("#passHint").hidden = m !== "create";
+    $("#acctPass").setAttribute("autocomplete", m === "create" ? "new-password" : "current-password");
+    $("#acctSubmit").textContent = m === "create" ? "Create account" : m === "signin" ? "Sign in" : "Send reset email";
+    $("#acctSwap").textContent = m === "create" ? "I already have an account" : m === "signin" ? "Create an account instead" : "Back to sign in";
+    $("#acctForgot").hidden = m !== "signin";
+  }
+  const AUTH_MESSAGES = {
+    "auth/email-already-in-use": "There's already an account with that email. Sign in instead.",
+    "auth/invalid-email": "That email address doesn't look right.",
+    "auth/missing-email": "Enter your email address.",
+    "auth/weak-password": "Choose a password with at least 6 characters.",
+    "auth/missing-password": "Enter your password.",
+    "auth/invalid-credential": "That email and password don't match. Check them and try again.",
+    "auth/wrong-password": "That email and password don't match. Check them and try again.",
+    "auth/user-not-found": "There's no account with that email. Create one instead.",
+    "auth/too-many-requests": "Too many tries. Wait a few minutes, then try again.",
+    "auth/network-request-failed": "Couldn't reach the internet. Check your connection and try again.",
+    "auth/unauthorized-domain": "This website isn't allowed to sign people in yet. The site owner needs to add it in Firebase.",
+    "auth/operation-not-allowed": "This way of signing in isn't turned on yet. The site owner needs to enable it in Firebase.",
+    "auth/requires-recent-login": "For your safety, sign out, sign back in, then try again.",
+    "auth/api-key-not-valid.-please-pass-a-valid-api-key.": "Sign-in isn't set up correctly yet. The site owner needs to check the Firebase settings in the code.",
+    "auth/configuration-not-found": "Sign-in isn't turned on yet. The site owner needs to enable it in Firebase."
+  };
+  function showAcctError(e, where) {
+    if (!e || e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") return;
+    const el = where || $("#acctErr");
+    el.textContent = AUTH_MESSAGES[e.code] || "Something went wrong. Please try again.";
+    el.hidden = false;
+  }
+  $("#gBtn").addEventListener("click", async () => {
+    $("#acctErr").hidden = true;
+    const provider = new firebase.auth.GoogleAuthProvider();
+    try { await fbAuth.signInWithPopup(provider); $("#acct").hidden = true; toast("Signed in. Your sweaters are saved to your account."); }
+    catch (e) {
+      if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") { fbAuth.signInWithRedirect(provider); return; }
+      showAcctError(e);
+    }
+  });
+  $("#acctForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    $("#acctErr").hidden = true; $("#acctOk").hidden = true;
+    const email = $("#acctEmail").value.trim(), pass = $("#acctPass").value, name = $("#acctName").value.trim();
+    const btn = $("#acctSubmit"); btn.disabled = true;
+    try {
+      if (acctMode === "create") {
+        const cred = await fbAuth.createUserWithEmailAndPassword(email, pass);
+        if (name) {
+          await cred.user.updateProfile({ displayName: name });
+          if (!state.fr.trim()) { state.fr = name; syncFields(); saveDraft(); }
+          updateAccountUI();
+        }
+        $("#acct").hidden = true; toast("Account created. Your sweaters are saved to it.");
+      } else if (acctMode === "signin") {
+        await fbAuth.signInWithEmailAndPassword(email, pass);
+        $("#acct").hidden = true; toast("Signed in. Welcome back.");
+      } else {
+        await fbAuth.sendPasswordResetEmail(email);
+        $("#acctOk").textContent = `If there's an account for ${email}, a reset link is on its way. Check your inbox.`;
+        $("#acctOk").hidden = false;
+      }
+      $("#acctPass").value = "";
+    } catch (err) { showAcctError(err); }
+    btn.disabled = false;
+  });
+  $("#acctSwap").addEventListener("click", () => { acctMode = acctMode === "create" ? "signin" : acctMode === "signin" ? "create" : "signin"; paintAccount(); });
+  $("#acctForgot").addEventListener("click", () => { acctMode = "reset"; paintAccount(); });
+  $("#acctList").addEventListener("click", () => { $("#acct").hidden = true; location.hash = "list"; });
+  $("#signOut").addEventListener("click", async () => {
+    await fbAuth.signOut();
+    $("#acct").hidden = true;
+    editingId = null; saveDraft();
+    toast("Signed out. Your list is safe in your account.");
+  });
+  $("#delAcct").addEventListener("click", async () => {
+    const b = $("#delAcct");
+    if (!b.classList.contains("confirm")) { b.classList.add("confirm"); b.textContent = "Tap again to delete your account and all its sweaters"; return; }
+    try {
+      const snap = await userCol().get();
+      const batch = fbDb.batch(); snap.docs.forEach(d => batch.delete(d.ref)); await batch.commit();
+      await user.delete();
+      $("#acct").hidden = true; toast("Your account and its sweaters have been deleted.");
+    } catch (err) { showAcctError(err, $("#delErr")); b.classList.remove("confirm"); b.textContent = "Delete my account"; }
+  });
+  $("#navAccount").addEventListener("click", () => openAccount("create"));
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-acct]"); if (a) { openAccount(a.dataset.acct); return; }
+    const c = e.target.closest("[data-close]"); if (c) $("#" + c.dataset.close).hidden = true;
+  });
+  $("#acct").addEventListener("click", e => { if (e.target.id === "acct") $("#acct").hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") $("#acct").hidden = true; });
 
   /* ---------- boot ---------- */
   function route() {
@@ -1178,13 +1693,17 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
       const g = decode(m[1]);
       if (g) { showGift(g, false); return; }
     }
-    if (location.hash === "#make") showMaker(); else showHome();
+    if (location.hash === "#make") showMaker();
+    else if (location.hash === "#list") showList();
+    else showHome();
     window.scrollTo(0, 0);
   }
+  loadSent();
   loadDraft();
   syncFields();
   route();
   window.addEventListener("hashchange", route);
+  initCloud();
 })();
 </script>
 </body>
