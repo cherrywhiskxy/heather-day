@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You've been sent a sweater · Heather Day</title>
+<meta name="description" content="Someone made you a sweater for Heather Day. Open it to unwrap it and read their note.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heather Day">
+<meta property="og:title" content="You've been sent a sweater 🧶">
+<meta property="og:description" content="Someone made you a sweater for Heather Day. Open it to unwrap it and read their note.">
+<meta property="og:image" content="https://cherrywhiskxy.github.io/heather-day/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A purple Fair Isle sweater with a heart on the front and a tag that says 'for you'.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7B4C86">
+<script>
+  // Forward to the main site, keeping the sweater (everything after the #) intact.
+  location.replace(new URL(location.protocol === "file:" ? "../index.html" : "../", location.href).href + location.hash);
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #F2EBE2; color: #2F2230; font: 18px/1.5 system-ui, sans-serif; text-align: center; padding: 16px; }
+  a { color: #7B4C86; }
+</style>
+</head>
+<body>
+  <p>Unwrapping your sweater… <br><a id="go" href="../">Tap here if nothing happens</a></p>
+  <script>document.getElementById("go").href = "../" + location.hash;</script>
+</body>
+</html>
