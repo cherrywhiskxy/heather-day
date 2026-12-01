@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Heather Day</title>
-<meta name="description" content="Someone sent you a Heather Day sweater. Open the link to unwrap it and read their note.">
+<meta name="description" content="Make someone a sweater for Heather Day. Design it, write a note, and send it as a link.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heather Day">
-<meta property="og:title" content="You've been sent a Heather Day sweater">
-<meta property="og:description" content="Someone far away made you a sweater for Heather Day. Open it to unwrap it and read their note.">
-<meta property="og:image" content="https://cherrywhiskxy.github.io/heather-day/preview.jpg">
+<meta property="og:title" content="Make someone a sweater">
+<meta property="og:description" content="Design a sweater for someone you love, write them a note, and send it as a link. Heather Day is December 3rd.">
+<meta property="og:image" content="https://cherrywhiskxy.github.io/heather-day/home-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A purple Fair Isle sweater with a heart on the front and a tag that says 'for you'.">
+<meta property="og:image:alt" content="Three hand-knitted sweaters hanging on a washing line, next to the words 'Make someone a sweater'.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7B4C86">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -280,6 +280,27 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .hug h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 4.2vw, 2.8rem); letter-spacing: -.03em; line-height: 1.05; margin: 0 0 8px; text-wrap: balance; max-width: 30rem; }
 .hug .btn { background: var(--tag); color: #2F2230; }
 
+/* Heather Day: snow + tiny-sweater confetti */
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.confetti { position: fixed; top: -40px; z-index: 50; pointer-events: none; width: 22px; height: 22px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(calc(100vh + 80px)) rotate(var(--spin)); } }
+
+/* secret page */
+.secret-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; padding-bottom: 48px; align-items: start; }
+.secret-card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px 22px; display: grid; gap: 10px; min-width: 0; }
+.secret-card .stage { aspect-ratio: 1 / .85; }
+.secret-card h2 { font-family: var(--display); font-weight: 800; font-size: 1.6rem; letter-spacing: -.02em; margin: 4px 0 0; }
+.secret-card p { margin: 0; color: var(--ink-soft); }
+.secret-card .for { font-family: var(--hand); font-size: 1.45rem; line-height: 1.15; color: var(--ink); }
+.secret-card .btn { justify-self: start; }
+.date-card { width: 96px; border-radius: 14px; overflow: hidden; background: var(--tag); color: #2F2230; text-align: center; box-shadow: 0 8px 18px rgba(60, 30, 40, .15); transform: rotate(-3deg); }
+.date-card .mon { display: block; background: var(--heather); color: var(--heather-ink); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; padding: 5px 0; }
+.date-card .day { display: block; font-family: var(--display); font-weight: 800; font-size: 3.2rem; line-height: 1.1; padding: 4px 0 8px; }
+.countdown { font-family: var(--hand); font-size: 1.6rem; color: var(--heather) !important; }
+.fine { font-size: .85rem; }
+.secret-intro .hello { font-family: var(--hand); font-weight: 700; font-size: 1.8rem; color: var(--honey); margin: 0; display: inline-block; transform: rotate(-3deg); }
+@media (max-width: 860px) { .secret-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* knitting chart editor */
 .editor { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px; margin-top: 14px; align-items: start; }
 .grid16 {
@@ -442,7 +463,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
 <div id="site">
   <div class="wrap">
     <header class="top">
-      <a class="wordmark" href="#" aria-label="Heather Day home">
+      <a class="wordmark" href="#" id="logo" aria-label="Heather Day home">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c3 4 3 8 0 12-3-4-3-8 0-12z" style="fill:var(--heather)"/><path d="M16 15c4-2 8-1 11 2-4 2-8 1-11-2zM16 15c-4-2-8-1-11 2 4 2 8 1 11-2z" style="fill:var(--heather)" opacity=".7"/><path d="M16 15v14" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>
         Heather Day
       </a>
@@ -458,9 +479,9 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     <div class="wrap">
       <section class="hero">
         <div>
-          <p class="hello">Happy Heather Day</p>
-          <h1>Wrap someone far away in <em>something warm.</em></h1>
-          <p class="lede">Heather Day is the day we give each other sweaters. When the people you love live too far away to hand one over, knit them one here and send it with a note.</p>
+          <p class="hello" id="hello">Heather Day is December 3rd</p>
+          <h1 id="heroTitle">Wrap someone far away in <em>something warm.</em></h1>
+          <p class="lede">Heather Day, December 3rd, is the day we give each other sweaters. When the people you love live too far away to hand one over, knit them one here and send it with a note.</p>
           <div class="ctas">
             <button class="btn" type="button" data-go="make">Knit a sweater</button>
             <button class="btn ghost" type="button" id="howBtn">How it works</button>
@@ -613,7 +634,32 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
       <p class="storage-note" id="storageNote"></p>
     </div>
   </div>
-  <footer>Heather Day · no distance too far for a sweater</footer>
+  <div id="secret" hidden>
+    <div class="wrap">
+      <section class="intro secret-intro">
+        <p class="hello">psst, you found it</p>
+        <h1>The <em>secret drawer.</em></h1>
+        <p>Hardly anyone clicks the logo. Since you did, here's a sweater you won't find anywhere else on the site, and a little about why this place exists.</p>
+      </section>
+      <div class="secret-grid">
+        <article class="secret-card">
+          <div class="stage" id="secretStage"></div>
+          <h2>The Third of December</h2>
+          <p class="for">a secret sweater, with a sprig of heather on the front and tiny hearts all over</p>
+          <button class="btn" type="button" id="sendSecret">Send this one</button>
+        </article>
+        <article class="secret-card">
+          <div class="date-card" aria-hidden="true"><span class="mon">Dec</span><span class="day">3</span></div>
+          <h2>What is Heather Day?</h2>
+          <p>Heather Day falls on December 3rd. It comes from Conan Gray's song "Heather", which opens on that date with someone wearing a borrowed sweater. Fans took it and made it a day for giving sweaters to the people they love.</p>
+          <p>This site is for the ones who live too far away to hand one over.</p>
+          <p class="countdown" id="secretCount"></p>
+          <p class="fine">Heather Day is an unofficial fan project. It isn't connected to Conan Gray or his team.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+  <footer>Heather Day · an unofficial fan project · no distance too far for a sweater</footer>
 </div>
 
 <div class="sheet-back" id="sheet" hidden>
@@ -673,6 +719,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<canvas id="snow" hidden aria-hidden="true"></canvas>
 
 <div id="recipient" hidden>
   <div class="preview-banner" id="previewBanner" hidden>This is a preview of what they'll see. <button type="button" id="backToEdit">Back to editing</button></div>
@@ -1280,6 +1327,16 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     });
   };
   bindText("#mono", "t", "#monoCount", 10);
+  // easter egg: typing "heather" knits the special Heather sweater
+  let heatherOn = false;
+  $("#mono").addEventListener("input", () => {
+    const hit = state.t.trim().toLowerCase() === "heather";
+    if (hit && !heatherOn) {
+      Object.assign(state, HEATHER_LOOK);
+      render(); toast("You found a secret: the Heather sweater.");
+    }
+    heatherOn = hit;
+  });
   bindText("#to", "to");
   bindText("#from", "fr");
   bindText("#note", "n", "#noteCount", 600);
@@ -1344,7 +1401,9 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
   }
   const findSent = id => sent.find(x => x.id === id);
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  const linkFor = g => location.href.split("#")[0] + "#gift=" + encode(g);
+  // gift links point at gift/, a tiny page with its own link preview that forwards to the gift
+  const giftBase = () => location.href.split("#")[0].split("?")[0].replace(/[^/]*$/, "") + (location.protocol === "file:" ? "gift/index.html" : "gift/");
+  const linkFor = g => giftBase() + "#gift=" + encode(g);
   const sameDesign = (a, b) => encode(a) === encode(b);
   const fmtDate = t => new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short" });
   function updateNav() {
@@ -1445,6 +1504,81 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
   });
   $("#backToEdit").addEventListener("click", () => (previewFrom === "list" ? showList() : showMaker()));
 
+  /* ---------- easter eggs ---------- */
+  const HEART_TILE = "0000287c38100000";
+  const SPRIG = [
+    "................", "......##........", ".....####.......", "......##..##....", "...##..#.####...", "..####.#..##....",
+    "...##..#.##.....", "......###.......", "..##...#..##....", ".####..#.####...", "..##.#.#..##....", "......##........",
+    ".......#........", ".......#........", ".......#........", "................"];
+  const HEATHER_LOOK = { m: "#8f6fa6", a: "#f3f1ec", d: "#f3f1ec", pc: "#c9b3d9", p: "custom", pp: HEART_TILE, ft: "script" };
+  const SECRET_SWEATER = { ...HEATHER_LOOK, s: "crew", g: "custom", px: motifHex(SPRIG), t: "" };
+  const forceDay = /[?&]heatherday\b/.test(location.search); // preview the day with ?heatherday
+  const today = new Date();
+  const isHeatherDay = forceDay || (today.getMonth() === 11 && today.getDate() === 3);
+  function daysToHeatherDay() {
+    if (isHeatherDay) return 0;
+    const t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    let d = new Date(t.getFullYear(), 11, 3);
+    if (d < t) d = new Date(t.getFullYear() + 1, 11, 3);
+    return Math.round((d - t) / 86400000);
+  }
+  function countdownText() {
+    const n = daysToHeatherDay();
+    return n === 0 ? "It's Heather Day!" : n === 1 ? "Heather Day is tomorrow" : `${n} days until Heather Day`;
+  }
+  const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // gentle snow on the homepage on December 3rd
+  let snowRaf = 0;
+  function startSnow() {
+    const c = $("#snow"); if (!isHeatherDay || reduceMotion() || snowRaf) return;
+    c.hidden = false;
+    const ctx = c.getContext("2d");
+    const flakes = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 3, v: .0006 + Math.random() * .0012, w: Math.random() * 6.28 }));
+    const draw = () => {
+      const dpr = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
+      if (c.width !== W * dpr) { c.width = W * dpr; c.height = H * dpr; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.y += f.v; f.w += .01; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
+        const x = (f.x + Math.sin(f.w) * .01) * W, y = f.y * H;
+        ctx.beginPath(); ctx.arc(x, y, f.r, 0, 6.283);
+        ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.fill();
+        ctx.lineWidth = 1; ctx.strokeStyle = "rgba(123,76,134,.22)"; ctx.stroke();
+      }
+      snowRaf = requestAnimationFrame(draw);
+    };
+    draw();
+  }
+  function stopSnow() { cancelAnimationFrame(snowRaf); snowRaf = 0; $("#snow").hidden = true; }
+
+  // a shower of tiny sweaters when a gift is opened on Heather Day
+  function sweaterConfetti() {
+    if (!isHeatherDay || reduceMotion()) return;
+    const colours = YARNS.map(y => y[2]);
+    for (let i = 0; i < 46; i++) {
+      const el = document.createElement("div");
+      el.className = "confetti";
+      const c = colours[i % colours.length];
+      el.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 3 3 6l2 6 2-1v10h10V11l2 1 2-6-5-3c-.8 1.4-2.3 2-4 2s-3.2-.6-4-2z" style="fill:${c};stroke:rgba(0,0,0,.25);stroke-width:.8"/></svg>`;
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.setProperty("--spin", (Math.random() * 720 - 360) + "deg");
+      el.style.animationDuration = 2.6 + Math.random() * 2.4 + "s";
+      el.style.animationDelay = Math.random() * .9 + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 6500);
+    }
+  }
+
+  function paintHeatherDay() {
+    $("#hello").textContent = countdownText();
+    if (isHeatherDay) $("#heroTitle").innerHTML = "Happy <em>Heather Day.</em>";
+    $("#secretCount").textContent = countdownText();
+  }
+
+  $("#secretStage").innerHTML = sweaterSVG({ ...DEFAULT, ...SECRET_SWEATER });
+  $("#sendSecret").addEventListener("click", () => { newSweater(SECRET_SWEATER); goMake(); toast("The secret sweater is on your needles."); });
+
   /* ---------- homepage ---------- */
   const PRESETS = [
     ["cocoa", "Hot Cocoa", "for the one who's always cold", { s: "hoodie", m: "oat", a: "rust", d: "rust", p: "plain", g: "heart" }],
@@ -1473,6 +1607,9 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     });
     document.querySelectorAll('[data-go="make"]').forEach(b => b.addEventListener("click", goMake));
     $("#navMake").addEventListener("click", goMake);
+    $("#logo").addEventListener("click", e => {
+      if (!$("#home").hidden && $("#recipient").hidden) { e.preventDefault(); location.hash = "secret"; }
+    });
     $("#howBtn").addEventListener("click", () => $("#how").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   })();
   function goMake() {
@@ -1484,6 +1621,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
   function showGift(g, isPreview) {
     $("#site").hidden = true;
     $("#recipient").hidden = false;
+    stopSnow();
     $("#previewBanner").hidden = !isPreview;
     $("#backToEdit").textContent = previewFrom === "list" ? "Back to your list" : "Back to editing";
     applyBackdrop(g);
@@ -1506,6 +1644,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     window.scrollTo(0, 0);
     $("#box").onclick = () => {
       gift.classList.add("opened");
+      sweaterConfetti();
       const delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650;
       setTimeout(() => { $("#box").hidden = true; $("#tap").hidden = true; $("#reveal").hidden = false; }, delay);
     };
@@ -1523,7 +1662,9 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     $("#home").hidden = page !== "home";
     $("#maker").hidden = page !== "make";
     $("#list").hidden = page !== "list";
+    $("#secret").hidden = page !== "secret";
     $("#navMake").hidden = page === "make";
+    if (page === "home") startSnow(); else stopSnow();
     applyBackdrop(null);
     updateNav();
   }
@@ -1820,9 +1961,11 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--ink-so
     }
     if (location.hash === "#make") showMaker();
     else if (location.hash === "#list") showList();
+    else if (location.hash === "#secret") { showSite("secret"); document.title = "The secret drawer · Heather Day"; }
     else showHome();
     window.scrollTo(0, 0);
   }
+  paintHeatherDay();
   loadSent();
   loadDraft();
   syncFields();
